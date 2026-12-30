@@ -1,5 +1,6 @@
 ---
 layout: landing
+search: false
 title: "Remuda: multiplayer for Red Dead Redemption on PC"
 titleTemplate: false
 ---

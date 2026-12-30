@@ -1,5 +1,6 @@
 ---
 layout: landing
+search: false
 title: Servers
 ---
 

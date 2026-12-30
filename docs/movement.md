@@ -1,0 +1,51 @@
+# Movement and messages
+
+This page describes the code as it is now. Numbers will change once more people are on a server at the same time.
+
+## What gets sent
+
+Each packet holds one message, and its first byte says which kind.
+
+| Message | Sent by | Contents |
+|---|---|---|
+| Hello | Player | The version of the message format |
+| Welcome | Server | Your player id |
+| Refused | Server | Why you can't join: wrong version, or the server is full |
+| PlayerState | Player | Where you are and how you're moving |
+| PlayerUpdate | Server | Another player's id and their state |
+| PlayerLeft | Server | The id of someone who left |
+
+A packet with the wrong length, an unknown kind or a number that's out of range is thrown away whole.
+
+## Player state
+
+| Field | Meaning | Allowed |
+|---|---|---|
+| `sequence` | Goes up by one each time, then starts again from 0 after 65,535 | Any |
+| `timeMs` | The player's own clock in milliseconds, used to space out playback | Any |
+| `x`, `y`, `z` | Position in metres, with `y` pointing up | Up to 20,000 either way |
+| `heading` | Direction in degrees | -360 to 360 |
+| `speed` | Metres per second | 0 to 100 |
+| `mounted` | Whether the player is on a horse | Yes or no |
+
+A state takes 28 bytes, and players are meant to send 20 of them a second.
+
+## How the server checks movement
+
+The server goes by its own clock and ignores the player's.
+
+- **Speed:** you can move up to 30 metres for each second since the last position it accepted, plus 2 metres of slack for packets that arrive unevenly. The fastest gallop we've measured is about 17 metres a second.
+- **Order:** a state that's older than the last one, or a repeat of it, is dropped.
+- **Rate:** the server passes on up to 30 states a second from each player. It lets through a burst of 10 when a connection stalls and catches up.
+
+If you break the speed limit, you freeze for everyone else until your position makes sense again. The distance you're allowed keeps growing while you're frozen, so an honest jump like fast travel gets through after a while.
+
+We haven't measured trains, falls or the faster horses yet, so 30 may turn out to be too low.
+
+## How other players are drawn
+
+Messages never arrive at a perfectly even pace. Your PC shows other players 150 milliseconds late, which leaves time to fill the gap when up to two states in a row go missing. If nothing arrives, the player stays at their last known position.
+
+## Room on the server
+
+The code stops at 32 players for now. When you join, the server sends you everyone's last position, so you can see people who are standing still.
