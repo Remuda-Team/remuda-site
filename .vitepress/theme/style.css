@@ -1,0 +1,9 @@
+:root {
+  --ink: #121211;
+  --bone: #ebe7dd;
+  --dust: #a5a29a;
+  --red: #b3261e;
+  --rule: rgba(235, 231, 221, .18);
+  --display: 'Sofia Sans Extra Condensed Variable', sans-serif;
+  --vp-font-family-base: 'Sofia Sans Variable', sans-serif;
+}
