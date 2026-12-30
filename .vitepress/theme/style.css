@@ -7,3 +7,16 @@
   --display: 'Sofia Sans Extra Condensed Variable', sans-serif;
   --vp-font-family-base: 'Sofia Sans Variable', sans-serif;
 }
+
+/* Our own pages have one look, whatever the visitor's light or dark setting. */
+.landing {
+  --pad: clamp(20px, 4vw, 64px);
+  position: relative; display: flex; flex-direction: column; min-height: 100vh;
+  font-size: 18px; line-height: 1.5; color: var(--bone); background: var(--ink);
+}
+.landing main { flex: 1; }
+.landing a { color: inherit; }
+.landing :focus-visible { outline: 2px solid #fffdf6; outline-offset: 3px; }
+.landing ::selection { background: #fffdf6; color: var(--ink); }
+html:has(.landing) { background: var(--ink); color-scheme: dark; scrollbar-color: var(--dust) var(--ink); }
+html:has(.landing) body { background: var(--ink); }
