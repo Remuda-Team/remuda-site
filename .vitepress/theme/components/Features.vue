@@ -35,6 +35,7 @@ dd :deep(code) { font: 500 .92em ui-monospace, Consolas, monospace; color: var(-
 @media (max-width: 800px) {
   .system { grid-template-columns: 1fr; gap: 24px; }
   h3 { position: static; }
-  dl { grid-template-columns: 1fr; gap: 20px; }
+  dl { gap: 24px 32px; }
 }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr; gap: 20px; } }
 </style>

@@ -4,6 +4,8 @@ import { links } from '../data/links.ts';
 import { LAUNCHED } from '../data/site.ts';
 import { menu } from './theme/menu.ts';
 
+// Link previews need a full address.
+const address = 'https://remuda.mp';
 const title = 'Remuda: multiplayer for Red Dead Redemption on PC';
 const description = "Red Dead Redemption on PC has no multiplayer, so we're making it. It's early and there's nothing to download yet.";
 
@@ -16,6 +18,14 @@ export default defineConfig({
   head: [
     ['meta', { property: 'og:title', content: title }],
     ['meta', { property: 'og:description', content: description }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:image', content: `${address}/art/preview.jpg` }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'The Remuda logo above a dark western landscape' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/art/icon.png' }],
+    ['link', { rel: 'apple-touch-icon', href: '/art/icon-apple.png' }],
     ['meta', { name: 'theme-color', content: '#121211' }],
     ...(LAUNCHED ? [] : [['meta', { name: 'robots', content: 'noindex' }] as [string, Record<string, string>]]),
   ],

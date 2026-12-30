@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { principles } from '../../data/principles.ts';
 import { LAUNCHED } from '../../data/site.ts';
@@ -13,6 +15,16 @@ const escaped = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', 
 test('has every page', () => {
   for (const path of ['index', 'servers', '404', 'docs/index', 'docs/build', 'docs/how-it-fits', 'docs/movement', 'docs/planned', 'docs/philosophy']) {
     assert.ok(page(`${path}.html`), path);
+  }
+});
+
+test('every page has a tab icon and a picture for shared links', () => {
+  const root = join(import.meta.dirname, '../../.vitepress/dist');
+  for (const { path, text } of files.filter(file => file.path.endsWith('.html'))) {
+    const icon = /<link rel="icon"[^>]*href="([^"]+)"/.exec(text)?.[1];
+    const picture = /<meta property="og:image" content="https:\/\/remuda\.mp([^"]+)"/.exec(text)?.[1];
+    assert.ok(icon && existsSync(join(root, icon)), `${path}: icon ${icon}`);
+    assert.ok(picture && existsSync(join(root, picture)), `${path}: picture ${picture}`);
   }
 });
 

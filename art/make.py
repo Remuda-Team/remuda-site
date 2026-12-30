@@ -3,7 +3,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = Path(__file__).parent
 OUT = HERE.parent / "public" / "art"
@@ -66,8 +66,9 @@ def fit(image, width):
 
 OUT.mkdir(parents=True, exist_ok=True)
 total = {}
+layers = {}
 for name, (file, low, high, curve, blur, quality, focus) in LAYERS.items():
-    layer = grey(HERE / file, low, high, curve, blur)
+    layer = layers[name] = grey(HERE / file, low, high, curve, blur)
     for width in (2688, 2000, 1440):
         total[width] = total.get(width, 0) + save(fit(layer, width), f"{name}-{width}", quality)
     # Phones get a 3:4 crop, centred where the old object-position put a 697 px wide window.
@@ -83,5 +84,26 @@ save(word, "logo-nav", 80)
 dark = Image.new("RGBA", word.size, INK + (0,))
 dark.putalpha(word.getchannel("A"))
 save(dark, "logo-nav-dark", 80)
+
+# The picture shown with shared links: the opening at 1200 by 630, land in front of the sky, logo in front of the buttes.
+scene = layers["sky"].convert("RGBA")
+scene.alpha_composite(layers["far"].transform(scene.size, Image.AFFINE, (1, 0, 0, 0, 1, round(HEIGHT * 0.15))))
+scene.alpha_composite(layers["mid"])
+scene.alpha_composite(layers["near"])
+large = fit(logo, 1560)
+scene.alpha_composite(large, ((WIDTH - large.width) // 2, 330))
+scene.crop((0, 60, WIDTH, 60 + round(WIDTH * 630 / 1200))).resize((1200, 630), Image.LANCZOS).convert("RGB").save(
+    OUT / "preview.jpg", quality=84, optimize=True, progressive=True)
+
+# Tab icon: the logo's first letter.
+letter = logo.crop((5, 4, 281, 432))
+for file, size, radius in (("icon", 96, 18), ("icon-apple", 180, 0)):
+    big = size * 4
+    tile = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    ImageDraw.Draw(tile).rounded_rectangle((0, 0, big - 1, big - 1), radius * 4, fill=INK + (255,))
+    height = round(big * 0.74)
+    mark = letter.resize((round(letter.width * height / letter.height), height), Image.LANCZOS)
+    tile.alpha_composite(mark, ((big - mark.width) // 2, (big - height) // 2))
+    tile.resize((size, size), Image.LANCZOS).save(OUT / f"{file}.png", optimize=True)
 
 print({key: f"{size // 1024} KB" for key, size in total.items()})
