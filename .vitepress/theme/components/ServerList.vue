@@ -122,9 +122,9 @@ li > span { overflow-wrap: anywhere; }
 .players, .address { font-variant-numeric: tabular-nums; }
 .players { color: var(--bone); }
 .join { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-button { flex: none; width: 128px; height: 44px; border: 1px solid #77756e; border-radius: 22px; font-weight: 500; color: var(--bone); }
-button:hover { border-color: var(--bone); }
-button:active { background: rgba(235, 231, 221, .12); }
+button { flex: none; width: 128px; height: 44px; border: 1px solid #77756e; border-radius: 22px; font-weight: 500; color: var(--bone); transition: scale .15s ease-out; }
+@media (hover: hover) { button:hover { border-color: var(--bone); } }
+button:active { scale: .96; background: rgba(235, 231, 221, .12); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 1100px) {
   li { grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; gap: 4px 18px; }
@@ -137,4 +137,5 @@ button:active { background: rgba(235, 231, 221, .12); }
   .filters label:first-child, .filters input[type='search'] { width: 100%; }
   select { min-width: 0; }
 }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } button:active { scale: none; } }
 </style>

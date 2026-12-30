@@ -40,8 +40,8 @@ onScrollFrame(scrollY => {
   position: absolute; z-index: 10; top: 0; left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   width: 100%; height: 68px; padding: 0 var(--pad);
-  transition: background .5s, width .7s var(--ease), top .7s var(--ease), height .7s var(--ease),
-    border-radius .7s var(--ease), padding .7s var(--ease), box-shadow .7s var(--ease);
+  transition: background .5s, width .5s var(--ease), top .5s var(--ease), height .5s var(--ease),
+    border-radius .5s var(--ease), padding .5s var(--ease), box-shadow .5s var(--ease);
 }
 /* Without the script the bar stays at the top of the page, where it is readable. */
 .bar.running { position: fixed; }
@@ -64,13 +64,14 @@ onScrollFrame(scrollY => {
 .wide:hover, .wide[aria-current] { text-decoration-color: currentColor; }
 .discord {
   display: flex; align-items: center; height: 42px; padding: 0 20px; border-radius: 21px;
-  background: var(--red); color: #fff; font-weight: 600; transition: background .2s;
+  background: var(--red); color: #fff; font-weight: 600; transition: background .2s, scale .15s ease-out;
 }
-.discord:hover { background: #cc3027; }
+@media (hover: hover) { .discord:hover { background: #cc3027; } }
+.discord:active { scale: .96; }
 @media (max-width: 800px) {
   .bar, .bar.gathered { padding: 0 9px 0 20px; }
   .links { gap: 6px; }
   .wide { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bar, .discord { transition: none; } .discord:active { scale: none; } }
 </style>

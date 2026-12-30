@@ -68,6 +68,8 @@ html:has(.landing) body { background: var(--ink); }
 .planned dd { margin: 0; color: var(--vp-c-text-2); }
 .docs-discord {
   display: flex; align-items: center; flex: none; height: 40px; margin-left: 16px; padding: 0 18px; border-radius: 20px;
-  background: var(--red); color: #fff; font-weight: 600; transition: background .2s;
+  background: var(--red); color: #fff; font-weight: 600; transition: background .2s, scale .15s ease-out;
 }
-.docs-discord:hover { background: #cc3027; }
+@media (hover: hover) { .docs-discord:hover { background: #cc3027; } }
+.docs-discord:active { scale: .96; }
+@media (prefers-reduced-motion: reduce) { .docs-discord { transition: none; } .docs-discord:active { scale: none; } }
