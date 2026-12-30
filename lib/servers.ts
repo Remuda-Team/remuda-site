@@ -108,3 +108,14 @@ export async function fetchServers(fetcher: typeof fetch = fetch): Promise<Serve
     return null;
   }
 }
+
+const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+export function totalsText(sum: { players: number; servers: number }): string {
+  return `${count(sum.players, 'player')} on ${count(sum.servers, 'server')}`;
+}
+
+export function ageText(ms: number): string {
+  const minutes = Math.floor(ms / 60_000);
+  return `Last updated ${minutes < 1 ? 'less than a minute' : count(minutes, 'minute')} ago`;
+}

@@ -20,3 +20,10 @@
 .landing ::selection { background: #fffdf6; color: var(--ink); }
 html:has(.landing) { background: var(--ink); color-scheme: dark; scrollbar-color: var(--dust) var(--ink); }
 html:has(.landing) body { background: var(--ink); }
+.landing .section { padding: clamp(72px, 11vw, 168px) var(--pad); }
+.landing .label { font: 700 clamp(28px, 2.6vw, 38px)/1 var(--display); letter-spacing: -.01em; color: var(--dust); }
+.landing .big { font: 700 clamp(44px, 6.4vw, 96px)/.92 var(--display); letter-spacing: -.01em; }
+.landing .reason {
+  max-width: 34ch; padding: 9vh var(--pad) 5vh;
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.45; text-wrap: pretty;
+}

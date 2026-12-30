@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  applyResult, choices, fetchServers, filterServers, parseServers, sortServers, totals,
+  ageText, applyResult, choices, fetchServers, filterServers, parseServers, sortServers, totals, totalsText,
   type Filters, type ListState, type Server,
 } from '../lib/servers.ts';
 
@@ -137,4 +137,16 @@ test('every sample server passes the same checks as a listed one', async () => {
   const { sampleServers } = await import('../data/sample-servers.ts');
   assert.deepEqual(parseServers({ servers: sampleServers }), sampleServers);
   assert.ok(sampleServers.length === 12 && sampleServers.every(s => s.name.startsWith('Sample ')));
+});
+
+test('counts players and servers in words', () => {
+  assert.equal(totalsText({ players: 214, servers: 12 }), '214 players on 12 servers');
+  assert.equal(totalsText({ players: 1, servers: 1 }), '1 player on 1 server');
+  assert.equal(totalsText({ players: 0, servers: 3 }), '0 players on 3 servers');
+});
+
+test('says how old a list is', () => {
+  assert.equal(ageText(20_000), 'Last updated less than a minute ago');
+  assert.equal(ageText(60_000), 'Last updated 1 minute ago');
+  assert.equal(ageText(150_000), 'Last updated 2 minutes ago');
 });

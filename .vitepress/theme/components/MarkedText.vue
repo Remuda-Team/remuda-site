@@ -1,0 +1,8 @@
+<script setup lang="ts">
+// Turns `code` marks into <code>. Everything else stays plain text.
+defineProps<{ text: string }>();
+</script>
+
+<template>
+  <template v-for="(part, i) in text.split('`')" :key="i"><code v-if="i % 2">{{ part }}</code><template v-else>{{ part }}</template></template>
+</template>
