@@ -6,7 +6,7 @@ import MarkedText from './MarkedText.vue';
 <template>
   <section id="features" class="section">
     <h2 class="label">Planned features</h2>
-    <p class="note">None of this is finished. The two marked under way are what we're working on now.</p>
+    <p class="note">None of this is finished. The three marked under way are what we're working on now.</p>
     <div v-for="system in systems" :key="system.name" class="system">
       <h3 class="big">{{ system.name }}</h3>
       <dl>

@@ -5,7 +5,7 @@ import { systems } from '../data/features.ts'
 
 # Planned features
 
-Not built yet. The two marked under way are what we're working on now.
+Not built yet. The three marked under way are what we're working on now.
 
 <template v-for="system in systems" :key="system.name">
   <h2 :id="system.name.toLowerCase().replaceAll(' ', '-')">{{ system.name }}</h2>

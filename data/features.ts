@@ -19,7 +19,7 @@ export const systems: { name: string; features: { name: string; text: string; st
     features: [
       { name: 'Dedicated server', text: 'Runs on Windows or Linux with one command, `remuda serve`.', status: 'Planned' },
       { name: 'Movement checks', text: 'The server throws out impossible movement, like crossing the map in a second.', status: 'Under way' },
-      { name: 'Nearby updates', text: 'You only receive players who are close enough to matter.', status: 'Planned' },
+      { name: 'Nearby updates', text: 'You only receive players who are close enough to matter.', status: 'Under way' },
       { name: 'Server keys', text: 'Free. You need one to appear in the list, but people can join by address without it.', status: 'Planned' },
       { name: 'Admin tools', text: 'Kick, ban, and choose who on your team can do what.', status: 'Planned' },
     ],
