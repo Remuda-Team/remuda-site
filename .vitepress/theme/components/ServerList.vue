@@ -3,6 +3,7 @@ import { computed, reactive, ref } from 'vue';
 import { listFailed, noServers } from '../../../data/site.ts';
 import { ageText, choices, filterServers, sortServers, totals, totalsText, type Filters, type Server } from '../../../lib/servers.ts';
 import { useServerList } from '../server-list.ts';
+import Horizon from './Horizon.vue';
 
 const { open, sampleLabel, state, now } = useServerList();
 const filters = reactive<Filters>({ query: '', mode: '', language: '', hideEmpty: false });
@@ -13,21 +14,37 @@ const languages = computed(() => choices(state.value.servers, 'language', filter
 const languageNames = new Intl.DisplayNames(['en'], { type: 'language' });
 const languageName = (code: string) => languageNames.of(code) ?? code;
 
-const copied = ref('');
-let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+// What happened to the last copy, shown on that server's button for two seconds.
+const lastCopy = ref<{ id: string; name: string; done: boolean } | null>(null);
+let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
-async function copy(server: Server, event: MouseEvent) {
+async function copyAddress(server: Server, event: MouseEvent) {
   const address = (event.currentTarget as HTMLElement).parentElement!.querySelector('.address')!;
+  clearTimeout(copyTimer);
+  lastCopy.value = null;
+  let done = true;
   try {
     await navigator.clipboard.writeText(server.address);
-    copied.value = server.id;
-    clearTimeout(copiedTimer);
-    copiedTimer = setTimeout(() => { copied.value = ''; }, 2000);
   } catch {
     // The browser said no. Select the address so it can be copied by hand.
+    done = false;
     getSelection()?.selectAllChildren(address);
   }
+  clearTimeout(copyTimer);
+  lastCopy.value = { id: server.id, name: server.name, done };
+  copyTimer = setTimeout(() => { lastCopy.value = null; }, 2000);
 }
+
+function copyLabel(server: Server) {
+  if (lastCopy.value?.id !== server.id) return 'Copy address';
+  return lastCopy.value.done ? 'Copied' : 'Selected';
+}
+
+const copyNews = computed(() => {
+  if (!lastCopy.value) return '';
+  const { name, done } = lastCopy.value;
+  return done ? `Copied the address of ${name}` : `Couldn't copy. The address of ${name} is selected.`;
+});
 </script>
 
 <template>
@@ -69,17 +86,18 @@ async function copy(server: Server, event: MouseEvent) {
             <span class="players">{{ server.players }} / {{ server.maxPlayers }}<span class="hidden"> players</span></span>
             <span class="join">
               <span class="address">{{ server.address }}</span>
-              <button type="button" :aria-label="`Copy address of ${server.name}`" @click="copy(server, $event)">
-                {{ copied === server.id ? 'Copied' : 'Copy address' }}
+              <button type="button" :aria-label="`Copy address of ${server.name}`" @click="copyAddress(server, $event)">
+                {{ copyLabel(server) }}
               </button>
             </span>
           </li>
         </ul>
         <p v-else class="quiet">{{ state.servers.length ? 'No servers match.' : 'No servers are online right now.' }}</p>
-        <p class="hidden" role="status">{{ copied ? 'Address copied' : '' }}</p>
+        <p class="hidden" role="status">{{ copyNews }}</p>
       </template>
     </template>
   </section>
+  <Horizon v-if="!open" />
 </template>
 
 <style scoped>
@@ -101,10 +119,12 @@ li {
 }
 h2 { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--bone); overflow-wrap: anywhere; }
 li > span { overflow-wrap: anywhere; }
+.players, .address { font-variant-numeric: tabular-nums; }
 .players { color: var(--bone); }
 .join { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 button { flex: none; width: 128px; height: 44px; border: 1px solid #77756e; border-radius: 22px; font-weight: 500; color: var(--bone); }
 button:hover { border-color: var(--bone); }
+button:active { background: rgba(235, 231, 221, .12); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 1100px) {
   li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; }

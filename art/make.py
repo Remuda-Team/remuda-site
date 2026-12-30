@@ -10,16 +10,17 @@ OUT = HERE.parent / "public" / "art"
 WIDTH, HEIGHT = 2688, 1512
 INK = (18, 18, 17)
 
-# name: file, darkest and lightest grey, contrast curve, WebP quality, where phones look (0 left, 1 right)
+# name: file, darkest and lightest grey, contrast curve, blur, WebP quality, where phones look (0 left, 1 right)
+# The camera is focused on the ridge and the logo: the blur is a radius in pixels at full width.
 LAYERS = {
-    "sky": ("sky.jpg", 58, 186, 1.0, 68, 0.50),
-    "far": ("far.png", 52, 150, 1.0, 74, 0.68),
-    "mid": ("mid.png", 16, 118, 1.1, 74, 0.50),
-    "near": ("near.png", 6, 74, 1.25, 72, 0.42),
+    "sky": ("sky.jpg", 58, 186, 1.0, 5.0, 68, 0.50),
+    "far": ("far.png", 52, 150, 1.0, 2.5, 74, 0.68),
+    "mid": ("mid.png", 16, 118, 1.1, 0, 74, 0.50),
+    "near": ("near.png", 6, 74, 1.25, 3.5, 72, 0.42),
 }
 
 
-def grey(path, low, high, curve):
+def grey(path, low, high, curve, blur):
     image = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
     size = (WIDTH, HEIGHT)
     alpha = None
@@ -34,10 +35,23 @@ def grey(path, low, high, curve):
     value = colour @ np.array([0.10, 0.55, 0.35], np.float32)  # blue, green, red
     dark, light = np.percentile(value if alpha is None else value[alpha > 200], [1, 99])
     value = low + np.clip((value - dark) / (light - dark), 0, 1) ** curve * (high - low)
+    if blur:
+        value, alpha = soften(value, alpha, blur)
     # Slightly warm, to sit with the bone-coloured text.
     channels = [value, value * 0.99, value * 0.965]
     pixels = np.clip(np.dstack(channels), 0, 255).astype(np.uint8)
     return Image.fromarray(pixels if alpha is None else np.dstack([pixels, alpha]))
+
+
+def soften(value, alpha, radius):
+    def spread(plane):
+        return cv2.GaussianBlur(plane.astype(np.float32), (0, 0), radius, borderType=cv2.BORDER_REPLICATE)
+
+    if alpha is None:
+        return spread(value), None
+    cover = spread(alpha)
+    # Premultiplied again, or the empty pixels would darken the edges.
+    return spread(value * (alpha / 255.0)) * 255.0 / np.maximum(cover, 1), np.clip(cover, 0, 255).astype(np.uint8)
 
 
 def save(image, name, quality):
@@ -52,8 +66,8 @@ def fit(image, width):
 
 OUT.mkdir(parents=True, exist_ok=True)
 total = {}
-for name, (file, low, high, curve, quality, focus) in LAYERS.items():
-    layer = grey(HERE / file, low, high, curve)
+for name, (file, low, high, curve, blur, quality, focus) in LAYERS.items():
+    layer = grey(HERE / file, low, high, curve, blur)
     for width in (2688, 2000, 1440):
         total[width] = total.get(width, 0) + save(fit(layer, width), f"{name}-{width}", quality)
     # Phones get a 3:4 crop, centred where the old object-position put a 697 px wide window.

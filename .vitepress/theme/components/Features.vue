@@ -27,7 +27,7 @@ import MarkedText from './MarkedText.vue';
 }
 .note + .system { margin-top: clamp(28px, 4vw, 56px); }
 h3 { position: sticky; top: 104px; align-self: start; }
-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; }
+dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; }
 dt { font-size: 20px; font-weight: 600; }
 .status { margin-left: 10px; font-size: 16px; font-weight: 500; color: var(--dust); white-space: nowrap; }
 dd { margin: 0; max-width: 34ch; color: var(--dust); text-wrap: pretty; }

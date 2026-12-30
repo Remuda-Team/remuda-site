@@ -29,11 +29,13 @@ const MAX_BODY = 2_000_000;
 const TIMEOUT_MS = 10_000;
 
 // Line breaks and text-direction marks could scramble the rows around a name.
-const UNSAFE_TEXT = /[\p{Cc}\u200E\u200F\u202A-\u202E\u2066-\u2069]/u;
+const UNSAFE_TEXT = /[\p{Cc}\p{Zl}\p{Zp}\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/u;
+// Something to see: not only spaces, joiners or the blank Hangul letters.
+const VISIBLE = /[^\p{Z}\p{C}\p{M}\p{Default_Ignorable_Code_Point}]/u;
 const ADDRESS = /^[A-Za-z0-9.\-\[\]:]+:(\d{1,5})$/;
 
 function isText(value: unknown, max: number): value is string {
-  return typeof value === 'string' && value.trim() !== '' && value.length <= max && !UNSAFE_TEXT.test(value);
+  return typeof value === 'string' && VISIBLE.test(value) && value.length <= max && !UNSAFE_TEXT.test(value);
 }
 
 function isCount(value: unknown): value is number {

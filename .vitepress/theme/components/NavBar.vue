@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useData } from 'vitepress';
 import { ref } from 'vue';
 import { links } from '../../../data/links.ts';
 import { navLogoOpacity, sceneHeight } from '../../../lib/scene.ts';
@@ -7,6 +8,8 @@ import { onScrollFrame } from '../scroll.ts';
 import PhoneMenu from './PhoneMenu.vue';
 
 const props = defineProps<{ overScene: boolean }>();
+const { page } = useData();
+const here = (link: string) => (link === `/${page.value.relativePath.replace(/\.md$/, '')}` ? 'page' : undefined);
 const gathered = ref(false);
 const logo = ref(props.overScene ? 0 : 1);
 const running = ref(false);
@@ -19,12 +22,13 @@ onScrollFrame(scrollY => {
 </script>
 
 <template>
+  <div class="veil" :class="{ gathered }" />
   <nav class="bar" :class="{ gathered, solid: !overScene, running }" aria-label="Main">
     <a class="home" href="/" aria-label="Remuda home" :style="{ opacity: logo, visibility: logo ? 'visible' : 'hidden' }">
       <img src="/art/logo-nav.webp" width="342" height="81" alt="">
     </a>
     <div class="links">
-      <a v-for="item in menu" :key="item.link" class="wide" :href="item.link">{{ item.text }}</a>
+      <a v-for="item in menu" :key="item.link" class="wide" :href="item.link" :aria-current="here(item.link)">{{ item.text }}</a>
       <PhoneMenu />
       <a class="discord" :href="links.discord">Discord</a>
     </div>
@@ -32,6 +36,12 @@ onScrollFrame(scrollY => {
 </template>
 
 <style scoped>
+/* Softens what scrolls past in the gap around the gathered bar, so it never competes with the links. */
+.veil {
+  position: fixed; z-index: 9; inset: 0 0 auto; height: 104px; pointer-events: none; opacity: 0; transition: opacity .5s;
+  backdrop-filter: blur(9px); mask-image: linear-gradient(#000 45%, transparent);
+}
+.veil.gathered { opacity: 1; }
 .bar {
   --ease: cubic-bezier(.22, 1, .36, 1);
   position: absolute; z-index: 10; top: 0; left: 50%; transform: translateX(-50%);
@@ -49,7 +59,8 @@ onScrollFrame(scrollY => {
 }
 .home img { display: block; width: 114px; height: 27px; }
 .links { display: flex; align-items: center; gap: 30px; font-size: 17px; font-weight: 500; }
-.links a:not(.discord):hover { color: #fff; }
+.wide { text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: 7px; transition: text-decoration-color .2s; }
+.wide:hover, .wide[aria-current] { text-decoration-color: currentColor; }
 .discord {
   display: flex; align-items: center; height: 42px; padding: 0 20px; border-radius: 21px;
   background: var(--red); color: #fff; font-weight: 600; transition: background .2s;

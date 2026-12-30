@@ -1,8 +1,13 @@
+<script setup lang="ts">
+import Horizon from './Horizon.vue';
+</script>
+
 <template>
   <section class="section">
     <h1 class="big">There's no page here.</h1>
     <p><a href="/">Back to the home page</a></p>
   </section>
+  <Horizon />
 </template>
 
 <style scoped>

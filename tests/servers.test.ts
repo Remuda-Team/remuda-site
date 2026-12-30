@@ -150,3 +150,9 @@ test('says how old a list is', () => {
   assert.equal(ageText(60_000), 'Last updated 1 minute ago');
   assert.equal(ageText(150_000), 'Last updated 2 minutes ago');
 });
+
+test('drops names nobody could see, and line separators', () => {
+  for (const name of ['\u200B\u200B', '\u3164', 'a\u2028b', 'a\u2029b', 'a\u061Cb'])
+    assert.deepEqual(parseServers({ servers: [{ ...ok, name }] }), [], JSON.stringify(name));
+  assert.equal(parseServers({ servers: [{ ...ok, name: 'Räuber 牛仔 🤠' }] })?.length, 1);
+});
