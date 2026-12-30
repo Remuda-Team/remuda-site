@@ -1,19 +1,37 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { principles } from '../../../data/principles.ts';
 
 // The built page shows every text. The script turns that into a list with one panel.
 const running = ref(false);
 const chosen = ref(0);
-onMounted(() => { running.value = true; });
+const list = ref<HTMLElement>();
+const rowTop = ref(0);
+
+// Puts the text beside the title it belongs to.
+function place() {
+  rowTop.value = list.value?.querySelectorAll<HTMLElement>('li')[chosen.value].offsetTop ?? 0;
+}
+function choose(i: number) {
+  chosen.value = i;
+  place();
+}
+
+onMounted(async () => {
+  running.value = true;
+  addEventListener('resize', place);
+  await nextTick();
+  place();
+});
+onUnmounted(() => removeEventListener('resize', place));
 </script>
 
 <template>
   <section id="philosophy" class="section principles">
     <h2 class="label">Philosophy</h2>
-    <ul v-if="running">
+    <ul v-if="running" ref="list" class="titles">
       <li v-for="(principle, i) in principles" :key="principle.title">
-        <button type="button" :aria-pressed="i === chosen" @click="chosen = i" @focus="chosen = i" @mouseenter="chosen = i">
+        <button type="button" :aria-pressed="i === chosen" @click="choose(i)" @focus="choose(i)" @mouseenter="choose(i)">
           {{ principle.title }}
         </button>
       </li>
@@ -24,23 +42,26 @@ onMounted(() => { running.value = true; });
         <p>{{ principle.text }}</p>
       </li>
     </ul>
-    <p v-if="running" class="say" aria-live="polite">{{ principles[chosen].text }}</p>
+    <p v-if="running" class="say" aria-live="polite" :style="{ '--row': `${rowTop}px` }">{{ principles[chosen].text }}</p>
     <p class="more"><a href="/docs/philosophy">Read the full text</a></p>
   </section>
 </template>
 
 <style scoped>
 .principles {
+  --title: clamp(38px, 5.2vw, 78px);
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 32px;
   background: var(--bone); color: var(--ink);
 }
 .label { grid-column: 1 / -1; margin-bottom: clamp(24px, 3vw, 44px); color: #65625b; }
 ul { list-style: none; }
-button, h3 { font: 700 clamp(38px, 5.2vw, 78px)/1 var(--display); letter-spacing: -.01em; }
+.titles { position: relative; }
+button, h3 { font: 700 var(--title)/1 var(--display); letter-spacing: -.01em; }
 button { display: block; width: 100%; padding: 2px 0 6px; text-align: left; color: #7c7972; transition: color .25s; }
 button[aria-pressed='true'] { color: var(--ink); }
 .say {
-  position: sticky; top: 38vh; align-self: start; max-width: 30ch;
+  align-self: start; max-width: 30ch; margin-top: calc(var(--title) * .42);
+  transform: translateY(var(--row)); transition: transform .4s cubic-bezier(.22, 1, .36, 1);
   font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; text-wrap: pretty;
 }
 .all { grid-column: 1 / -1; }
@@ -50,6 +71,7 @@ button[aria-pressed='true'] { color: var(--ink); }
 .principles :focus-visible { outline-color: var(--ink); }
 @media (max-width: 800px) {
   .principles { grid-template-columns: 1fr; }
-  .say { top: auto; bottom: 0; min-height: 7em; max-width: none; padding: 16px 0; background: var(--bone); }
+  .say { position: sticky; bottom: 0; margin-top: 0; transform: none; min-height: 7em; max-width: none; padding: 16px 0; background: var(--bone); }
 }
+@media (prefers-reduced-motion: reduce) { .say { transition: none; } }
 </style>

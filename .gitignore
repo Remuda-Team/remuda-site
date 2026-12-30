@@ -3,3 +3,4 @@ node_modules/
 .vitepress/cache/
 .superpowers/
 __pycache__/
+.claude/settings.local.json

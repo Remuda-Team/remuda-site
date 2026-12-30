@@ -28,8 +28,8 @@ import MarkedText from './MarkedText.vue';
 .note + .system { margin-top: clamp(28px, 4vw, 56px); }
 h3 { position: sticky; top: 104px; align-self: start; }
 dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 40px; }
-dt { font-size: 20px; font-weight: 600; }
-.status { margin-left: 10px; font-size: 16px; font-weight: 500; color: var(--dust); white-space: nowrap; }
+dt { font-size: 20px; font-weight: 650; }
+.status { margin-left: 10px; font-size: 16px; font-weight: 500; color: var(--bone); white-space: nowrap; }
 dd { margin: 0; max-width: 34ch; color: var(--dust); text-wrap: pretty; }
 dd :deep(code) { font: 500 .92em ui-monospace, Consolas, monospace; color: var(--bone); }
 @media (max-width: 800px) {

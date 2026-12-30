@@ -22,7 +22,6 @@ onScrollFrame(scrollY => {
 </script>
 
 <template>
-  <div class="veil" :class="{ gathered }" />
   <nav class="bar" :class="{ gathered, solid: !overScene, running }" aria-label="Main">
     <a class="home" href="/" aria-label="Remuda home" :style="{ opacity: logo, visibility: logo ? 'visible' : 'hidden' }">
       <img src="/art/logo-nav.webp" width="342" height="81" alt="">
@@ -36,12 +35,6 @@ onScrollFrame(scrollY => {
 </template>
 
 <style scoped>
-/* Softens what scrolls past in the gap around the gathered bar, so it never competes with the links. */
-.veil {
-  position: fixed; z-index: 9; inset: 0 0 auto; height: 104px; pointer-events: none; opacity: 0; transition: opacity .5s;
-  backdrop-filter: blur(9px); mask-image: linear-gradient(#000 45%, transparent);
-}
-.veil.gathered { opacity: 1; }
 .bar {
   --ease: cubic-bezier(.22, 1, .36, 1);
   position: absolute; z-index: 10; top: 0; left: 50%; transform: translateX(-50%);
@@ -57,6 +50,14 @@ onScrollFrame(scrollY => {
   top: 14px; width: min(1040px, calc(100% - 28px)); height: 60px; padding: 0 9px 0 28px; border-radius: 30px;
   background: var(--ink); box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px var(--rule);
 }
+/* Frosted glass. Dark enough that the links stay readable over the light philosophy section. */
+@supports (backdrop-filter: blur(1px)) {
+  .bar.gathered {
+    background: rgba(18, 18, 17, .78); backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(235, 231, 221, .13), inset 0 1px 0 rgba(255, 253, 246, .16);
+  }
+}
+@media (prefers-reduced-transparency: reduce) { .bar.gathered { background: var(--ink); backdrop-filter: none; } }
 .home img { display: block; width: 114px; height: 27px; }
 .links { display: flex; align-items: center; gap: 30px; font-size: 17px; font-weight: 500; }
 .wide { text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: 7px; transition: text-decoration-color .2s; }

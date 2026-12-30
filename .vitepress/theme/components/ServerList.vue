@@ -127,9 +127,9 @@ button:hover { border-color: var(--bone); }
 button:active { background: rgba(235, 231, 221, .12); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 1100px) {
-  li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; }
+  li { grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; gap: 4px 18px; }
   h2, .join { grid-column: 1 / -1; }
-  .players { grid-column: 2; grid-row: 2; }
+  .players { grid-column: 3; grid-row: 2; }
   .join { margin-top: 6px; }
 }
 @media (max-width: 800px) {

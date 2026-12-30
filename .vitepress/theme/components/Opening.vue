@@ -41,7 +41,8 @@ const sizes = (name: string) => [1440, 2000, 2688].map(width => `/art/${name}-${
 </template>
 
 <style scoped>
-.scene { position: relative; height: 100svh; overflow: hidden; }
+/* The clip ends inside the solid part of the mist. At the very edge, rounding can leave a line of landscape showing. */
+.scene { position: relative; height: 100svh; overflow: hidden; clip-path: inset(0 0 3px); }
 .layer, .logo, .mist { position: absolute; inset: 0; }
 .layer { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center bottom; will-change: transform; }
 /* Where the script puts it before any scrolling, so nothing jumps when the script starts. */
