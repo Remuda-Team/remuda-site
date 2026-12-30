@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { layerOffset, type Layer } from '../../../lib/scene.ts';
+import { layerOffset, MIN_SCENE_HEIGHT, type Layer } from '../../../lib/scene.ts';
 import { onScrollFrame } from '../scroll.ts';
 
 const back: Layer[] = ['sky'];
@@ -22,7 +22,7 @@ const sizes = (name: string) => [1440, 2000, 2688].map(width => `/art/${name}-${
 </script>
 
 <template>
-  <header ref="scene" class="scene">
+  <header ref="scene" class="scene" :style="{ minHeight: `${MIN_SCENE_HEIGHT}px` }">
     <picture v-for="name in back" :key="name">
       <source media="(max-width: 800px)" :srcset="`/art/${name}-phone.webp`">
       <img class="layer" :data-layer="name" :src="`/art/${name}-2000.webp`" :srcset="sizes(name)" sizes="max(100vw, 178vh)" alt="" decoding="async">
@@ -41,7 +41,7 @@ const sizes = (name: string) => [1440, 2000, 2688].map(width => `/art/${name}-${
 </template>
 
 <style scoped>
-.scene { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+.scene { position: relative; height: 100svh; overflow: hidden; }
 .layer, .logo, .mist { position: absolute; inset: 0; }
 .layer { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center bottom; will-change: transform; }
 /* Where the script puts it before any scrolling, so nothing jumps when the script starts. */

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { layerOffset, navLogoOpacity } from '../lib/scene.ts';
+import { layerOffset, navLogoOpacity, sceneHeight } from '../lib/scene.ts';
 
 const near = (actual: number, expected: number) =>
   assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} is not ${expected}`);
@@ -23,4 +23,10 @@ test('the small logo waits until the large one has set', () => {
   assert.equal(navLogoOpacity(660, 1000), 0);
   near(navLogoOpacity(730, 1000), 0.5);
   assert.equal(navLogoOpacity(2000, 1000), 1);
+});
+
+test('in a short window the small logo waits for the scene, which is taller than the window', () => {
+  assert.equal(sceneHeight(900), 900);
+  assert.equal(sceneHeight(390), 560);
+  assert.equal(navLogoOpacity(310, sceneHeight(390)), 0);
 });

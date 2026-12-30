@@ -5,3 +5,8 @@ export function placeholderLinks(files: { path: string; text: string }[]): strin
     return found.size ? [`${path}: ${[...found].join(', ')}`] : [];
   });
 }
+
+/** Pages that tell search engines to stay away. */
+export function hiddenPages(files: { path: string; text: string }[]): string[] {
+  return files.filter(({ text }) => text.includes('content="noindex"')).map(({ path }) => path);
+}

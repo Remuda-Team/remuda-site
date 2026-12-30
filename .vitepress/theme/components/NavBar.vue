@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { links } from '../../../data/links.ts';
-import { navLogoOpacity } from '../../../lib/scene.ts';
+import { navLogoOpacity, sceneHeight } from '../../../lib/scene.ts';
 import { menu } from '../menu.ts';
 import { onScrollFrame } from '../scroll.ts';
 import PhoneMenu from './PhoneMenu.vue';
@@ -14,7 +14,7 @@ const running = ref(false);
 onScrollFrame(scrollY => {
   running.value = true;
   gathered.value = scrollY > 40;
-  if (props.overScene) logo.value = navLogoOpacity(scrollY, window.innerHeight);
+  if (props.overScene) logo.value = navLogoOpacity(scrollY, sceneHeight(window.innerHeight));
 });
 </script>
 

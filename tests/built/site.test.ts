@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { principles } from '../../data/principles.ts';
+import { LAUNCHED } from '../../data/site.ts';
 import { builtFiles } from '../../lib/built-files.ts';
+import { hiddenPages } from '../../lib/release.ts';
 
 const files = builtFiles('.html', '.css', '.js');
 const page = (path: string) => files.find(file => file.path === path)?.text ?? '';
@@ -47,6 +49,7 @@ test('shows every principle without JavaScript', () => {
   for (const { text } of principles) assert.ok(page('index.html').includes(escaped(text)), text);
 });
 
-test('asks search engines to stay away until launch', () => {
-  for (const { path, text } of files.filter(file => file.path.endsWith('.html'))) assert.match(text, /name="robots" content="noindex"/, path);
+test('hides from search engines until launch, and not after', () => {
+  const pages = files.filter(file => file.path.endsWith('.html'));
+  assert.equal(hiddenPages(pages).length, LAUNCHED ? 0 : pages.length);
 });

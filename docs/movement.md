@@ -12,8 +12,9 @@ Each packet holds one message, and its first byte says which kind.
 | Welcome | Server | Your player id |
 | Refused | Server | Why you can't join: wrong version, or the server is full |
 | PlayerState | Player | Where you are and how you're moving |
-| PlayerUpdate | Server | Another player's id and their state |
-| PlayerLeft | Server | The id of someone who left |
+| PlayerAppeared | Server | Someone came into view: their id and state |
+| PlayerUpdate | Server | New state for someone you can already see |
+| PlayerGone | Server | The id of someone who left or went out of view |
 
 A packet with the wrong length, an unknown kind or a number that's out of range is thrown away whole.
 
@@ -46,6 +47,10 @@ We haven't measured trains, falls or the faster horses yet, so 30 may turn out t
 
 Messages never arrive at a perfectly even pace. Your PC shows other players 150 milliseconds late, which leaves time to fill the gap when up to two states in a row go missing. If nothing arrives, the player stays at their last known position.
 
-## Room on the server
+## Who you can see
 
-The code stops at 32 players for now. When you join, the server sends you everyone's last position, so you can see people who are standing still.
+A server holds up to 512 players, but it only tells you about the ones near you. That's the closest 32 within 300 metres, and it works out who they are up to twice a second. The 300 is a guess until we've measured it in the game.
+
+You won't hear about anyone until you've sent your own position, because the server needs to know where you are first. Then you get everyone in view, including people who are standing still.
+
+Players you can already see count as a little closer than they are, so nobody flickers in and out at the edge.
