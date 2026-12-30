@@ -4,7 +4,7 @@ import { listFailed, noServers } from '../../../data/site.ts';
 import { sortServers, totals, totalsText } from '../../../lib/servers.ts';
 import { useServerList } from '../server-list.ts';
 
-const { open, sample, state } = useServerList();
+const { open, sampleLabel, state } = useServerList();
 const busiest = computed(() => sortServers(state.value.servers).slice(0, 5));
 </script>
 
@@ -17,7 +17,7 @@ const busiest = computed(() => sortServers(state.value.servers).slice(0, 5));
     <template v-else>
       <h2 class="big">{{ state.updatedAt === null ? 'Servers' : totalsText(totals(state.servers)) }}</h2>
       <div>
-        <p v-if="sample">Sample data</p>
+        <p v-if="sampleLabel">{{ sampleLabel }}</p>
         <p v-if="state.status === 'failed'" class="quiet">{{ listFailed }}</p>
         <ol>
           <li v-for="server in busiest" :key="server.id">

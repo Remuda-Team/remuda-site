@@ -4,7 +4,7 @@ import { listFailed, noServers } from '../../../data/site.ts';
 import { ageText, choices, filterServers, sortServers, totals, totalsText, type Filters, type Server } from '../../../lib/servers.ts';
 import { useServerList } from '../server-list.ts';
 
-const { open, sample, state, now } = useServerList();
+const { open, sampleLabel, state, now } = useServerList();
 const filters = reactive<Filters>({ query: '', mode: '', language: '', hideEmpty: false });
 const shown = computed(() => sortServers(filterServers(state.value.servers, filters)));
 const modes = computed(() => choices(state.value.servers, 'mode', filters.mode));
@@ -37,7 +37,7 @@ async function copy(server: Server, event: MouseEvent) {
       <p class="quiet closed">{{ noServers.text }}</p>
     </template>
     <template v-else>
-      <p v-if="sample">Sample data</p>
+      <p v-if="sampleLabel">{{ sampleLabel }}</p>
       <h1 class="big">{{ state.updatedAt === null ? 'Servers' : totalsText(totals(state.servers)) }}</h1>
       <p v-if="state.status === 'loading'" class="quiet">Loading servers…</p>
       <p v-if="state.status === 'failed' || state.status === 'stale'" class="quiet" role="status">{{ listFailed }}</p>

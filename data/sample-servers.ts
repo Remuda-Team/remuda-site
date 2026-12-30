@@ -19,3 +19,5 @@ const rows: [string, string, string, number, number][] = [
 export const sampleServers: Server[] = rows.map(([name, mode, language, players, maxPlayers], i) => (
   { id: `sample-${i}`, name, mode, language, players, maxPlayers, address: `203.0.113.${i + 1}:4000` }
 ));
+
+export const sampleLabel = 'Sample data';

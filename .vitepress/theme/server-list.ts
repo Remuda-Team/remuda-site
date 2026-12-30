@@ -7,7 +7,7 @@ const REFRESH_MS = 60_000;
 /** Keeps the list fresh while the page is on screen. Makes no requests while the list is closed. */
 export function useServerList() {
   const open = ref(LIST_OPEN);
-  const sample = ref(false);
+  const sampleLabel = ref('');
   const state = ref<ListState>({ status: 'loading', servers: [], updatedAt: null });
   const now = ref(0);
   let lastTry = 0;
@@ -27,9 +27,10 @@ export function useServerList() {
 
   onMounted(async () => {
     if (import.meta.env.DEV && new URLSearchParams(location.search).has('sample')) {
-      const { sampleServers } = await import('../../data/sample-servers.ts');
-      state.value = applyResult(state.value, sampleServers, Date.now());
-      open.value = sample.value = true;
+      const sample = await import('../../data/sample-servers.ts');
+      state.value = applyResult(state.value, sample.sampleServers, Date.now());
+      sampleLabel.value = sample.sampleLabel;
+      open.value = true;
       return;
     }
     if (!LIST_OPEN) return;
@@ -42,5 +43,5 @@ export function useServerList() {
     document.removeEventListener('visibilitychange', refresh);
   });
 
-  return { open, sample, state, now };
+  return { open, sampleLabel, state, now };
 }
