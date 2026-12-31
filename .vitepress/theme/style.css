@@ -19,7 +19,7 @@
 .landing a { color: inherit; }
 .landing :focus-visible { outline: 2px solid #fffdf6; outline-offset: 3px; }
 .landing ::selection { background: #fffdf6; color: var(--ink); }
-html:has(.landing) { background: var(--ink); color-scheme: dark; scrollbar-color: var(--dust) var(--ink); }
+html:has(.landing) { background: var(--ink); color-scheme: dark; --track: var(--ink); --thumb: #6b6861; --thumb-held: var(--bone); }
 html:has(.landing) body { background: var(--ink); }
 .landing .section {
   --space: clamp(72px, 11vw, 168px);
@@ -29,9 +29,14 @@ html:has(.landing) body { background: var(--ink); }
 }
 .landing .label { font: 700 clamp(28px, 2.6vw, 38px)/1 var(--display); letter-spacing: -.01em; color: var(--dust); }
 .landing .big { text-wrap: balance; font: 700 clamp(44px, 6.4vw, 96px)/.92 var(--display); letter-spacing: -.01em; }
-.landing .reason {
-  max-width: 32ch; margin: 0 var(--pad); padding: 9vh 0 5vh;
-  font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.32; text-wrap: pretty;
+
+/* The scrollbar: a thin rounded line that thickens under the pointer. It stays the browser's own, so dragging and clicking work. */
+html { --track: var(--vp-c-bg); --thumb: var(--vp-c-text-3); --thumb-held: var(--vp-c-text-1); }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: var(--thumb) var(--track); } }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html::-webkit-scrollbar { width: 14px; height: 14px; background: var(--track); }
+  html::-webkit-scrollbar-thumb { min-height: 64px; border: 5px solid transparent; border-radius: 7px; background: var(--thumb) content-box; }
+  html::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 3px; background-color: var(--thumb-held); }
 }
 
 /* Docs: the same colours and type on VitePress's own layout. */

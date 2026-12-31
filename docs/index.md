@@ -1,6 +1,6 @@
 # What Remuda is
 
-Remuda is a multiplayer mod for Red Dead Redemption on PC. Fans make it, and it isn't affiliated with Rockstar Games or Take-Two Interactive.
+Remuda is a work-in-progress multiplayer framework for the 2024 PC release of Red Dead Redemption, which shipped without multiplayer. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
 You can't play it yet and there's no download. These pages cover what's in the source code today and what we plan to build on top of it.
 

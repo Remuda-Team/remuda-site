@@ -16,7 +16,9 @@ import ServersTeaser from './.vitepress/theme/components/ServersTeaser.vue'
 
 <Opening />
 
-<Intro>Red Dead Redemption on PC has no multiplayer, so we're making it. It's early and there's nothing to download yet.</Intro>
+<Intro text="Remuda is a work-in-progress multiplayer framework for the 2024 PC release of Red Dead Redemption, which shipped without multiplayer.">
+You'll be able to host your own dedicated server or join servers created by others. Server creators will get modern developer APIs for building their own experiences. There's nothing to download yet.
+</Intro>
 
 <Features />
 <Roadmap />

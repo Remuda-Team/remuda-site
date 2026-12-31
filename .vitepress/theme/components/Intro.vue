@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
+import { wordLight } from '../../../lib/scene.ts';
 import { follow, trailOffset } from '../../../lib/trail.ts';
+import { onScrollFrame } from '../scroll.ts';
 
-// The one text that trails the scroll, because it follows the landscape. Everything else scrolls normally.
+// The one text that trails the scroll, because it follows the landscape. Its words light up as you reach them.
+const props = defineProps<{ text: string }>();
+const words = props.text.split(' ');
 const LIMIT = 24;
-const text = ref<HTMLElement>();
+const block = ref<HTMLElement>();
 let at = 0;
 let last = 0;
 let request = 0;
@@ -14,7 +18,7 @@ function frame(time: number) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   at = still ? scrollY : follow(at, scrollY, Math.max(0, time - last));
   last = time;
-  text.value!.style.translate = `0 ${trailOffset(scrollY - at, LIMIT).toFixed(2)}px`;
+  block.value!.style.translate = `0 ${trailOffset(scrollY - at, LIMIT).toFixed(2)}px`;
   request = at === scrollY ? 0 : requestAnimationFrame(frame);
 }
 function start() {
@@ -22,6 +26,16 @@ function start() {
   last = performance.now();
   request = requestAnimationFrame(frame);
 }
+
+onScrollFrame(() => {
+  const element = block.value!;
+  const { top, height } = element.getBoundingClientRect();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Starts as the text comes into view. Done while all of it is still comfortably on screen.
+  const progress = still ? 1 : (innerHeight * 0.88 - top) / (height + innerHeight * 0.2);
+  element.querySelectorAll('span').forEach((word, i) =>
+    word.style.setProperty('--lit', `${Math.round(wordLight(i, words.length, progress) * 100)}%`));
+});
 
 onMounted(() => {
   at = window.scrollY;
@@ -34,5 +48,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="text" class="reason"><slot /></div>
+  <div ref="block" class="reason">
+    <p class="says"><template v-for="(word, i) in words" :key="i"><span>{{ word }}</span>{{ ' ' }}</template></p>
+    <div class="more"><slot /></div>
+  </div>
 </template>
+
+<style scoped>
+.reason { margin: 0 var(--pad); padding: 16vh 0 18vh; }
+.says {
+  max-width: 17em; text-wrap: balance;
+  font: 700 clamp(42px, 6.6vw, 116px)/.96 var(--display); letter-spacing: -.015em;
+}
+span { color: color-mix(in srgb, var(--bone) var(--lit, 100%), #6f6a62); }
+.more { max-width: 56ch; margin-top: clamp(28px, 3.4vw, 52px); font-size: clamp(19px, 1.5vw, 24px); color: #bab7ae; text-wrap: pretty; }
+</style>

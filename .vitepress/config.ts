@@ -7,7 +7,7 @@ import { menu } from './theme/menu.ts';
 // Link previews need a full address.
 const address = 'https://remuda.mp';
 const title = 'Remuda: multiplayer for Red Dead Redemption on PC';
-const description = "Red Dead Redemption on PC has no multiplayer, so we're making it. It's early and there's nothing to download yet.";
+const description = "Remuda is a work-in-progress multiplayer framework for the 2024 PC release of Red Dead Redemption. There's nothing to download yet.";
 
 export default defineConfig({
   lang: 'en',
@@ -22,7 +22,7 @@ export default defineConfig({
     ['meta', { property: 'og:image', content: `${address}/art/preview.jpg` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { property: 'og:image:alt', content: 'The Remuda logo above a dark western landscape' }],
+    ['meta', { property: 'og:image:alt', content: 'The Remuda logo above a red western landscape' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['link', { rel: 'icon', type: 'image/png', href: '/art/icon.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/art/icon-apple.png' }],

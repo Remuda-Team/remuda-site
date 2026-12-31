@@ -4,9 +4,13 @@ type Listener = (scrollY: number) => void;
 const listeners = new Set<Listener>();
 let queued = false;
 
+export function runScrollListeners() {
+  for (const listener of listeners) listener(window.scrollY);
+}
+
 function run() {
   queued = false;
-  for (const listener of listeners) listener(window.scrollY);
+  runScrollListeners();
 }
 
 function queue() {

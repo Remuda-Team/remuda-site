@@ -67,6 +67,9 @@ onScrollFrame(scrollY => {
   background: var(--red); color: #fff; font-weight: 600; transition: background .2s, scale .15s ease-out;
 }
 @media (hover: hover) { .discord:hover { background: #cc3027; } }
+/* Red would disappear against the opening's sky. */
+.bar:not(.gathered, .solid) .discord { background: var(--bone); color: var(--ink); }
+@media (hover: hover) { .bar:not(.gathered, .solid) .discord:hover { background: #fffdf6; } }
 .discord:active { scale: .96; }
 @media (max-width: 800px) {
   .bar, .bar.gathered { padding: 0 9px 0 20px; }

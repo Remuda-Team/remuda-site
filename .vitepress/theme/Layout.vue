@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import { useData } from 'vitepress';
+import { computed } from 'vue';
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import { links } from '../../data/links.ts';
 import NavBar from './components/NavBar.vue';
 import NotFound from './components/NotFound.vue';
 import SiteFooter from './components/SiteFooter.vue';
+import { useGlide } from './glide.ts';
 
 const { frontmatter, page } = useData();
+const landing = computed(() => page.value.isNotFound || frontmatter.value.layout === 'landing');
+// The docs are for reading, so they scroll the browser's way.
+useGlide(() => landing.value);
 </script>
 
 <template>
-  <div v-if="page.isNotFound || frontmatter.layout === 'landing'" class="landing">
+  <div v-if="landing" class="landing">
     <NavBar :key="page.relativePath" :over-scene="page.relativePath === 'index.md'" />
     <main><NotFound v-if="page.isNotFound" /><Content v-else /></main>
     <SiteFooter />

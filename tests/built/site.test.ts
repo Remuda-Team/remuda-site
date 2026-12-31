@@ -54,7 +54,7 @@ test('publishes no research or plans', () => {
 });
 
 test('says it is not affiliated', () => {
-  assert.ok(page('index.html').includes(escaped("Remuda is a fan project. It isn't affiliated with Rockstar Games or Take-Two Interactive.")));
+  assert.ok(page('index.html').includes(escaped("Remuda is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.")));
 });
 
 test('shows every principle without JavaScript', () => {

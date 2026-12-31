@@ -49,10 +49,17 @@ onUnmounted(() => removeEventListener('resize', place));
 
 <style scoped>
 .principles {
-  --title: clamp(38px, 5.2vw, 78px);
+  --title: clamp(38px, 5.6vw, 92px);
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 32px;
-  background: var(--bone); color: var(--ink);
+  position: relative; background: var(--bone); color: var(--ink);
 }
+/* Dry-brush edges, like the outline of the logo. */
+.principles::before, .principles::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 56px; background: var(--bone); pointer-events: none;
+  mask: url(/art/edge.webp) 0 0 / auto 100% repeat-x;
+}
+.principles::before { bottom: calc(100% - 1px); }
+.principles::after { top: calc(100% - 1px); transform: scale(-1); }
 .label { grid-column: 1 / -1; margin-bottom: clamp(24px, 3vw, 44px); color: #65625b; }
 ul { list-style: none; }
 .titles { position: relative; }
