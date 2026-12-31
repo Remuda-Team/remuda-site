@@ -12,10 +12,10 @@ export const systems: { name: string; features: Feature[] }[] = [
       { name: 'Original game modes', text: "Play the game's own multiplayer modes, including free roam.", status: 'Under way', icon: 'flag' },
       { name: 'Combat', text: 'Shoot, take damage, die and respawn. The server checks the hits.', status: 'Planned', icon: 'revolver' },
       { name: 'Lasso', text: 'Lasso other players.', status: 'Planned', icon: 'lasso' },
-      { name: 'Time and weather', text: 'Set by the server, so everyone sees the same storm.', status: 'Planned', icon: 'storm' },
+      { name: 'Time and weather', text: "The server sets both, so they're the same for everyone.", status: 'Planned', icon: 'storm' },
       { name: 'Text chat', text: "Built in, so servers don't have to add their own.", status: 'Planned', icon: 'talk' },
       { name: 'Voice chat', text: 'Talk to the players near you.', status: 'Planned', icon: 'trumpet' },
-      { name: 'Townsfolk', text: 'Everyone sees the same people in town.', status: 'Under way', icon: 'folk' },
+      { name: 'Townsfolk', text: 'Everyone on the server sees the same NPCs.', status: 'Under way', icon: 'folk' },
     ],
   },
   {
@@ -23,9 +23,9 @@ export const systems: { name: string; features: Feature[] }[] = [
     features: [
       { name: 'Dedicated server', text: 'Host your own on Windows or Linux with one command, `remuda serve`.', status: 'Planned' },
       { name: 'Movement checks', text: 'The server rejects impossible movement, like crossing the map in a second.', status: 'Under way' },
-      { name: 'Nearby updates', text: 'You only receive updates about players close enough to matter.', status: 'Under way' },
-      { name: 'Server keys', text: 'Free. You need a key to appear in the server list, but players can join by address without one.', status: 'Planned' },
-      { name: 'Admin tools', text: 'Kick and ban players, and choose who on your team can do what.', status: 'Planned' },
+      { name: 'Nearby updates', text: 'Your game only gets updates about players near you.', status: 'Under way' },
+      { name: 'Server keys', text: 'Keys are free. You need one to show up in the server list, but players can still join by address without it.', status: 'Planned' },
+      { name: 'Admin tools', text: 'Kick and ban players, and set permissions for your staff.', status: 'Planned' },
     ],
   },
   {
@@ -35,7 +35,7 @@ export const systems: { name: string; features: Feature[] }[] = [
       { name: 'Events', text: 'Send messages between scripts on the server and in the game.', status: 'Planned', icon: 'bell' },
       { name: 'Freeroam sample', text: 'A small working game mode you can copy and build on.', status: 'Planned', icon: 'compass' },
       { name: 'Menus and HUDs', text: 'Build your own menus and HUDs as web pages.', status: 'Planned', icon: 'cards' },
-      { name: 'Custom models and maps', text: 'We want servers to be able to add their own, but we still have to work out how to load them.', status: 'Planned', icon: 'map' },
+      { name: 'Custom models and maps', text: "We want servers to be able to add their own, but we haven't worked out how to load them yet.", status: 'Planned', icon: 'map' },
       { name: 'Packaging', text: 'Bundle a resource with `remuda pack` so you can share it.', status: 'Planned', icon: 'crate' },
       { name: 'SDK', text: 'A public API for building resources and tools.', status: 'Planned', icon: 'anvil' },
     ],
@@ -44,7 +44,7 @@ export const systems: { name: string; features: Feature[] }[] = [
     name: 'Launcher',
     features: [
       { name: 'Server browser', text: 'Find a server, check your ping and save your favourites.', status: 'Planned' },
-      { name: 'Direct connect', text: 'Type an address and join.', status: 'Planned' },
+      { name: 'Direct connect', text: 'Join a server by typing in its address.', status: 'Planned' },
       { name: 'Steam sign-in', text: "You sign in on Steam's own page, so we never see your password.", status: 'Planned' },
       { name: 'Updates', text: 'The launcher keeps the mod up to date.', status: 'Planned' },
       { name: 'Version check', text: "If a game update breaks something, Remuda won't load until we've caught up.", status: 'Planned' },

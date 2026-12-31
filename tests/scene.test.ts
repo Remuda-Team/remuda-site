@@ -26,7 +26,7 @@ test('the small logo waits until the large one has set', () => {
 });
 
 test('in a short window the small logo waits for the scene, which is taller than the window', () => {
-  assert.equal(sceneHeight(1000), 800);
+  assert.equal(sceneHeight(1000), 1000);
   assert.equal(sceneHeight(390), 560);
   assert.equal(navLogoOpacity(310, sceneHeight(390)), 0);
 });

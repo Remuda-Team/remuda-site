@@ -72,13 +72,13 @@ const sizes = (name: string) => [1440, 2000, 2688].map(width => `/art/${name}-${
 <style scoped>
 .scene {
   /* The pictures cover the scene, so this is how tall they are drawn. */
-  --tall: max(80svh, 560px);
+  --tall: max(100svh, 560px);
   --picture: max(var(--tall), 56.25vw);
   /* The land sits this much lower than the picture's middle, to give the logo its sky. */
   --drop: calc(var(--tall) * .13);
   /* Just above the peaks behind the logo, measured from the top. */
   --peaks: calc(var(--tall) / 2 + var(--drop) - var(--picture) * .1);
-  position: relative; height: 80svh;
+  position: relative; height: 100svh;
 }
 .frame { position: absolute; inset: 0; overflow: hidden; }
 /* At the clipped edge, rounding can leave a line of landscape showing. This covers it. */

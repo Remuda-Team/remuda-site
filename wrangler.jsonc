@@ -1,0 +1,12 @@
+{
+  // Publishes the built site to Cloudflare as static files. There is no server code.
+  "name": "remuda-site",
+  "compatibility_date": "2026-12-30",
+  "routes": [{ "pattern": "remuda.mp", "custom_domain": true }],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./.vitepress/dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

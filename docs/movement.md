@@ -1,3 +1,7 @@
+---
+description: "The messages players and the server send each other, as the code stands today."
+---
+
 # Movement and messages
 
 This page describes the code as it is now. Numbers will change once more people are on a server at the same time.
@@ -39,18 +43,18 @@ The server goes by its own clock and ignores the player's.
 - **Order:** a state that's older than the last one, or a repeat of it, is dropped.
 - **Rate:** the server passes on up to 30 states a second from each player. It lets through a burst of 10 when a connection stalls and catches up.
 
-If you break the speed limit, you freeze for everyone else until your position makes sense again. The distance you're allowed keeps growing while you're frozen, so an honest jump like fast travel gets through after a while.
+If you go over the speed limit, other players see you frozen in place until your position is within the allowed distance again. That distance keeps growing while you're frozen, so something legitimate like fast travel goes through after a while.
 
 We haven't measured trains, falls or the faster horses yet, so 30 may turn out to be too low.
 
 ## How other players are drawn
 
-Messages never arrive at a perfectly even pace. Your PC shows other players 150 milliseconds late, which leaves time to fill the gap when up to two states in a row go missing. If nothing arrives, the player stays at their last known position.
+Messages don't arrive evenly, so your PC shows other players 150 milliseconds late. That leaves time to fill the gap when up to two states in a row go missing. If nothing arrives, the player stays at their last known position.
 
 ## Who you can see
 
 A server holds up to 512 players, but it only tells you about the ones near you. That's the closest 32 within 300 metres, and it works out who they are up to twice a second. The 300 is a guess until we've measured it in the game.
 
-You won't hear about anyone until you've sent your own position, because the server needs to know where you are first. Then you get everyone in view, including people who are standing still.
+The server needs to know where you are first, so it won't tell you about anyone until you've sent your own position. After that you get everyone in view, including people who are standing still.
 
-Players you can already see count as a little closer than they are, so nobody flickers in and out at the edge.
+The server treats players you can already see as a little closer than they are, so they don't flicker in and out at the edge.

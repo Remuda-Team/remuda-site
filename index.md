@@ -6,6 +6,7 @@ titleTemplate: false
 ---
 
 <script setup>
+import Definition from './.vitepress/theme/components/Definition.vue'
 import Features from './.vitepress/theme/components/Features.vue'
 import Intro from './.vitepress/theme/components/Intro.vue'
 import Opening from './.vitepress/theme/components/Opening.vue'
@@ -17,8 +18,10 @@ import ServersTeaser from './.vitepress/theme/components/ServersTeaser.vue'
 <Opening />
 
 <Intro text="Remuda is a work-in-progress multiplayer framework for the 2024 PC release of Red Dead Redemption, which shipped without multiplayer.">
-You'll be able to host your own dedicated server or join servers created by others. Server creators will get modern developer APIs for building their own experiences. There's nothing to download yet.
+You'll be able to host your own server or join someone else's, and write your own game modes in Lua. There's nothing to download yet.
 </Intro>
+
+<Definition />
 
 <Features />
 <Roadmap />

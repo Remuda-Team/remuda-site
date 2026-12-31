@@ -3,8 +3,8 @@ import Horizon from './Horizon.vue';
 </script>
 
 <template>
-  <section class="section">
-    <h1 class="big">There's no page here.</h1>
+  <section class="section riders">
+    <h1 class="big">Page not found</h1>
     <p><a href="/">Back to the home page</a></p>
     <p class="others"><a href="/docs/">Docs</a><a href="/servers">Servers</a></p>
   </section>

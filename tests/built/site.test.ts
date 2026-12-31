@@ -28,6 +28,20 @@ test('every page has a tab icon and a picture for shared links', () => {
   }
 });
 
+test('every page has its own title, description and address for shared links', () => {
+  const pages = files.filter(file => file.path.endsWith('.html') && file.path !== '404.html');
+  for (const property of ['title', 'description', 'url']) {
+    const values = pages.map(({ path, text }) => {
+      const found = [...text.matchAll(new RegExp(`<meta property="og:${property}" content="([^"]+)"`, 'g'))];
+      assert.equal(found.length, 1, `${path}: og:${property}`);
+      return found[0][1];
+    });
+    assert.equal(new Set(values).size, pages.length, property);
+  }
+  assert.ok(page('index.html').includes('property="og:url" content="https://remuda.mp/"'));
+  assert.ok(page('docs/build.html').includes('property="og:url" content="https://remuda.mp/docs/build"'));
+});
+
 test('contains no sample servers', () => {
   assert.deepEqual(containing('203.0.113.'), []);
   assert.deepEqual(containing('Sample Saloon'), []);

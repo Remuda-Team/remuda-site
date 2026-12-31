@@ -27,8 +27,15 @@ html:has(.landing) body { background: var(--ink); }
   /* A menu link must not leave the heading under the bar where the space above it is small. */
   scroll-margin-top: max(0px, 112px - var(--space));
 }
+/* The riders in faint diagonal rows. They fade out at the top and bottom, so none look cut off. */
+.landing .riders {
+  --under: var(--ink); --riders: url(/art/riders-bone.webp);
+  background-image: linear-gradient(var(--under), transparent 56px calc(100% - 56px), var(--under)), var(--riders);
+  background-size: auto, 152px 88px;
+}
+.landing .paper.riders { --under: var(--bone); --riders: url(/art/riders-ink.webp); }
 /* A bone sheet with dry-brush edges, like the outline of the logo. */
-.landing .paper { --hole: var(--bone); position: relative; background: var(--bone); color: var(--ink); }
+.landing .paper { --hole: var(--bone); position: relative; background-color: var(--bone); color: var(--ink); }
 .landing .paper::before, .landing .paper::after {
   content: ''; position: absolute; left: 0; right: 0; height: 56px; background: var(--bone); pointer-events: none;
   mask: url(/art/edge.webp) 0 0 / auto 100% repeat-x;

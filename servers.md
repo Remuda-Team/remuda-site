@@ -1,4 +1,5 @@
 ---
+description: "Remuda servers will be listed here once the mod is ready to play."
 layout: landing
 search: false
 title: Servers

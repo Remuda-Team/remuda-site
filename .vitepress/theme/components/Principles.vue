@@ -3,7 +3,7 @@ import { principles } from '../../../data/principles.ts';
 </script>
 
 <template>
-  <section id="philosophy" class="section paper principles">
+  <section id="philosophy" class="section paper riders principles">
     <h2 class="label">Philosophy</h2>
     <ul>
       <li v-for="principle in principles" :key="principle.title">

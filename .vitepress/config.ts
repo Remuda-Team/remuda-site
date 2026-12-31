@@ -1,3 +1,5 @@
+import { copyFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { defineConfig } from 'vitepress';
 import { systems } from '../data/features.ts';
 import { links } from '../data/links.ts';
@@ -7,7 +9,7 @@ import { menu } from './theme/menu.ts';
 // Link previews need a full address.
 const address = 'https://remuda.mp';
 const title = 'Remuda: multiplayer for Red Dead Redemption on PC';
-const description = "Remuda is a work-in-progress multiplayer framework for the 2024 PC release of Red Dead Redemption. There's nothing to download yet.";
+const description = "Remuda is an unofficial multiplayer mod for the 2024 PC release of Red Dead Redemption. You'll be able to host your own server or join someone else's. It's still in development, so there's nothing to download yet.";
 
 export default defineConfig({
   lang: 'en',
@@ -16,10 +18,9 @@ export default defineConfig({
   cleanUrls: true,
   srcExclude: ['README.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE-EXCEPTION.md', 'content/**', 'art/**'],
   head: [
-    ['meta', { property: 'og:title', content: title }],
-    ['meta', { property: 'og:description', content: description }],
+    ['meta', { property: 'og:site_name', content: 'Remuda' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:image', content: `${address}/art/preview.jpg` }],
+    ['meta', { property: 'og:image', content: `${address}/art/share.jpg` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { property: 'og:image:alt', content: 'The Remuda logo above a red western landscape' }],
@@ -29,6 +30,23 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#121211' }],
     ...(LAUNCHED ? [] : [['meta', { name: 'robots', content: 'noindex' }] as [string, Record<string, string>]]),
   ],
+  // Each page's own title and description for shared links. The description is set at the top of the page's file.
+  transformHead({ page, pageData }) {
+    const found = page !== '404.md';
+    const path = page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
+    return [
+      ['meta', { property: 'og:title', content: (found && pageData.title) || title }],
+      ['meta', { property: 'og:description', content: (found && pageData.description) || description }],
+      ...(found ? [
+        ['meta', { property: 'og:url', content: `${address}/${path}` }],
+        ['link', { rel: 'canonical', href: `${address}/${path}` }],
+      ] as [string, Record<string, string>][] : []),
+    ];
+  },
+  async buildEnd({ outDir }) {
+    await copyFile('LICENSE', join(outDir, links.licence));
+    await copyFile('LICENSE-EXCEPTION.md', join(outDir, links.licenceException));
+  },
   themeConfig: {
     logo: { light: '/art/logo-nav-dark.webp', dark: '/art/logo-nav.webp', alt: 'Remuda home' },
     siteTitle: false,
@@ -61,7 +79,7 @@ export default defineConfig({
       md.core.ruler.push('main-repository-links', state => {
         for (const token of state.tokens.flatMap(block => block.children ?? [])) {
           const file = token.attrGet('href')?.match(/^\.\.\/(LICENSE(?:-EXCEPTION\.md)?)$/)?.[1];
-          if (file) token.attrSet('href', `${links.github}/blob/main/${file}`);
+          if (file) token.attrSet('href', file === 'LICENSE' ? links.licence : links.licenceException);
         }
       });
     },

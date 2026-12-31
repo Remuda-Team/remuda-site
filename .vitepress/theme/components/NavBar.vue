@@ -24,7 +24,7 @@ onScrollFrame(scrollY => {
 <template>
   <nav class="bar" :class="{ gathered, solid: !overScene, running }" aria-label="Main">
     <a class="home" href="/" aria-label="Remuda home" :style="{ opacity: logo, visibility: logo ? 'visible' : 'hidden' }">
-      <img src="/art/logo-nav.webp" width="342" height="81" alt="">
+      <img src="/art/logo-nav.webp" width="471" height="81" alt="">
     </a>
     <div class="links">
       <a v-for="item in menu" :key="item.link" class="wide" :href="item.link" :aria-current="here(item.link)">{{ item.text }}</a>
@@ -59,7 +59,7 @@ onScrollFrame(scrollY => {
 }
 @media (prefers-reduced-transparency: reduce) { .bar.gathered { background: var(--ink); backdrop-filter: none; } }
 .home { padding: 9px 0; }
-.home img { display: block; width: 114px; height: 27px; }
+.home img { display: block; width: 157px; height: 27px; }
 .links { display: flex; align-items: center; gap: 30px; font-size: 17px; font-weight: 500; }
 .wide { text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: 7px; transition: text-decoration-color .2s; }
 .wide:hover, .wide[aria-current] { text-decoration-color: currentColor; }
@@ -74,6 +74,9 @@ onScrollFrame(scrollY => {
 .discord:active { scale: .96; }
 @media (max-width: 800px) {
   .bar, .bar.gathered { padding: 0 9px 0 20px; }
+  .bar { gap: 8px; }
+  .home { padding: 10px 0; }
+  .home img { width: 139px; height: 24px; }
   .links { gap: 6px; }
   .wide { display: none; }
 }

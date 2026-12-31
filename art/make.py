@@ -3,12 +3,13 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops
 
 HERE = Path(__file__).parent
 OUT = HERE.parent / "public" / "art"
 WIDTH, HEIGHT = 2688, 1512
 INK = (18, 18, 17)
+BONE = (235, 231, 221)
 # The buttes are drawn this many pixels too low. Raised, their cliff sits exactly behind the same cliff on the ridge.
 FAR_RAISE = 382
 
@@ -93,22 +94,61 @@ outlined = trimmed("logo-outline.webp")
 for width in (1800, 1000):
     save(fit(outlined, width), f"logo-{width}", 80)
 
-# The menu's logo has no outline and no line below the name.
+# The riders as one flat shape: the colours count, the black outline does not.
+drawn = np.asarray(trimmed("icon.webp")).astype(np.float32)
+flat = Image.fromarray(np.clip(drawn[..., :3].max(axis=2) * drawn[..., 3] / 255 / 83 * 255, 0, 255).astype(np.uint8))
+box = flat.point(lambda a: 255 if a > 40 else 0).getbbox()
+flat = flat.crop(box)
+# Where the drawing is red: the rider in front.
+front = Image.fromarray(np.where(drawn[..., 0] - drawn[..., 1] > 30, 255, 0).astype(np.uint8)).crop(box)
+
+
+def solid(cover, colour, strength=1.0):
+    image = Image.new("RGBA", cover.size, colour + (0,))
+    image.putalpha(cover.point(lambda a: round(a * strength)))
+    return image
+
+
+# The menu's logo has no outline and no line below the name. Beside it are the flat riders, the one in front slightly red.
 logo = Image.open(HERE / "logo.webp").convert("RGBA")
 word = fit(logo.crop((0, 0, logo.width, 435)), 342)
-save(word, "logo-nav", 80)
-dark = Image.new("RGBA", word.size, INK + (0,))
-dark.putalpha(word.getchannel("A"))
-save(dark, "logo-nav-dark", 80)
+dark = solid(word.getchannel("A"), INK)
+size = (round(flat.width * 74 / flat.height), 74)
+beside, ahead = flat.resize(size, Image.LANCZOS), front.resize(size, Image.LANCZOS)
+for name, letters, red, grey in (
+    ("logo-nav", word, (204, 92, 80), (152, 148, 140)),
+    ("logo-nav-dark", dark, (142, 44, 36), (98, 94, 87)),
+):
+    riders = Image.composite(Image.new("RGB", size, red), Image.new("RGB", size, grey), ahead).convert("RGBA")
+    riders.putalpha(beside)
+    menu_logo = Image.new("RGBA", (size[0] + 22 + word.width, word.height), grey + (0,))
+    menu_logo.paste(riders, (0, (word.height - size[1]) // 2))
+    menu_logo.paste(letters, (size[0] + 22, 0))
+    save(menu_logo, name, 80)
+print("menu logo", menu_logo.size)
 
-# The picture shown with shared links: the opening at 1200 by 630, land in front of the sky, logo in front of the buttes.
+# The riders as a faint background that repeats in rows climbing at 30 degrees. Shown at half this size.
+tilted = fit(flat, 124).rotate(30, Image.BICUBIC, expand=True)
+wide, tall = 304, 176  # tall / wide is the slope of 30 degrees, so each rider stands in line with the next
+tile = Image.new("L", (wide, tall), 0)
+for x in (0, wide // 2, wide):
+    for y in (0, tall // 2, tall):
+        if (x == wide // 2) == (y == tall // 2):
+            spot = Image.new("L", tile.size, 0)
+            spot.paste(tilted, (x - tilted.width // 2, y - tilted.height // 2))
+            tile = ImageChops.lighter(tile, spot)
+for name, colour, strength in (("riders-bone", BONE, 0.045), ("riders-ink", INK, 0.035)):
+    solid(tile, colour, strength).save(OUT / f"{name}.webp", "WEBP", lossless=True, method=6)
+
+# The picture shown with shared links: the opening at 1200 by 630, with a larger logo because chats show it small.
+# Discord and others remember pictures by address, so give a changed one a new name here and in .vitepress/config.ts.
 scene = layers["sky"].convert("RGBA")
 for name in ("far", "mid", "near"):
-    scene.alpha_composite(layers[name], (0, 150))
-large = fit(outlined, 1650)
-scene.alpha_composite(large, ((WIDTH - large.width) // 2, 200))
+    scene.alpha_composite(layers[name], (0, 290))
+large = fit(outlined, 2040)
+scene.alpha_composite(large, ((WIDTH - large.width) // 2, 270))
 scene.crop((0, 60, WIDTH, 60 + round(WIDTH * 630 / 1200))).resize((1200, 630), Image.LANCZOS).convert("RGB").save(
-    OUT / "preview.jpg", quality=84, optimize=True, progressive=True)
+    OUT / "share.jpg", quality=88, optimize=True, progressive=True)
 
 # A dry-brush edge that repeats sideways without a seam: ragged along the top, solid at the bottom.
 rng = np.random.default_rng(7)
@@ -134,14 +174,14 @@ brush = Image.new("RGBA", (wide, tall), (255, 255, 255, 0))
 brush.putalpha(Image.fromarray((edge * 255).astype(np.uint8)))
 save(brush, "edge", 60)
 
-# Tab icon: the short logo, as wide as the square allows. Phones need a filled square, so theirs has the sky behind it.
-short = trimmed("icon.webp")
+# Tab icon: the three riders, as wide as the square allows. Phones need a filled square, so theirs has the sky behind it.
+riders = trimmed("icon.webp")
 for file, size, share in (("icon", 96, 1), ("icon-apple", 180, 0.86)):
     if file == "icon":
         tile = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     else:
         tile = layers["sky"].crop((600, 0, 600 + HEIGHT, HEIGHT)).resize((size, size), Image.LANCZOS).convert("RGBA")
-    mark = fit(short, round(size * share))
+    mark = fit(riders, round(size * share))
     tile.alpha_composite(mark, ((size - mark.width) // 2, (size - mark.height) // 2))
     tile.save(OUT / f"{file}.png", optimize=True)
 

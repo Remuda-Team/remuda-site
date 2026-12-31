@@ -1,3 +1,7 @@
+---
+description: "What we plan to build, and what we're working on now."
+---
+
 <script setup>
 import MarkedText from '../.vitepress/theme/components/MarkedText.vue'
 import { systems } from '../data/features.ts'
@@ -5,7 +9,7 @@ import { systems } from '../data/features.ts'
 
 # Planned features
 
-Not built yet. The five marked under way are what we're working on now.
+None of this is finished yet. We're working on the five marked under way.
 
 <template v-for="system in systems" :key="system.name">
   <h2 :id="system.name.toLowerCase().replaceAll(' ', '-')">{{ system.name }}</h2>

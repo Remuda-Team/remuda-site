@@ -21,7 +21,7 @@ onUnmounted(() => wide?.removeEventListener('change', closeWhenWide));
 <template>
   <div class="phone">
     <button type="button" class="open" :class="{ running }" aria-haspopup="dialog" @click="dialog?.showModal()">Menu</button>
-    <dialog ref="dialog" class="panel" aria-label="Menu">
+    <dialog ref="dialog" class="panel riders" aria-label="Menu">
       <button type="button" class="close" @click="close">Close</button>
       <a v-for="item in menu" :key="item.link" :href="item.link" @click="close">{{ item.text }}</a>
       <a class="discord-button" :href="links.discord">Discord</a>
@@ -36,7 +36,7 @@ button { height: 44px; padding: 0 14px; font-size: 17px; font-weight: 500; color
 .open.running { visibility: visible; }
 .panel {
   position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0;
-  padding: 88px var(--pad) 32px; overflow-y: auto; background: var(--ink); color: var(--bone);
+  padding: 88px var(--pad) 32px; overflow-y: auto; background-color: var(--ink); color: var(--bone);
 }
 .panel { flex-direction: column; }
 .panel[open] { display: flex; }

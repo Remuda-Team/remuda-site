@@ -5,12 +5,14 @@ import { menu } from '../menu.ts';
 </script>
 
 <template>
-  <footer class="footer">
+  <footer class="footer riders">
     <nav class="ways" aria-label="Footer">
       <a v-for="item in menu" :key="item.link" :href="item.link">{{ item.text }}</a>
       <a :href="links.discord">Discord</a>
       <a :href="links.github">GitHub</a>
-      <a :href="`${links.github}/blob/main/LICENSE`">GPL-3.0 licence</a>
+      <a :href="links.x">X</a>
+      <a :href="links.bluesky">Bluesky</a>
+      <a :href="links.licence">GPL-3.0 licence</a>
     </nav>
     <section class="legal">
       <h2>Legal</h2>
