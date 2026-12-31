@@ -58,12 +58,13 @@ onScrollFrame(scrollY => {
   }
 }
 @media (prefers-reduced-transparency: reduce) { .bar.gathered { background: var(--ink); backdrop-filter: none; } }
+.home { padding: 9px 0; }
 .home img { display: block; width: 114px; height: 27px; }
 .links { display: flex; align-items: center; gap: 30px; font-size: 17px; font-weight: 500; }
 .wide { text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: 7px; transition: text-decoration-color .2s; }
 .wide:hover, .wide[aria-current] { text-decoration-color: currentColor; }
 .discord {
-  display: flex; align-items: center; height: 42px; padding: 0 20px; border-radius: 21px;
+  display: flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 21px;
   background: var(--red); color: #fff; font-weight: 600; transition: background .2s, scale .15s ease-out;
 }
 @media (hover: hover) { .discord:hover { background: #cc3027; } }

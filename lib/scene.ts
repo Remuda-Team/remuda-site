@@ -4,9 +4,11 @@ export type Layer = 'sky' | 'logo' | 'far' | 'mid' | 'near';
 const HOLD: Record<Layer, number> = { sky: 0.55, logo: 0.74, far: 0.36, mid: 0.17, near: 0 };
 /** The scene never gets shorter than this, in pixels, so the logo has room above the land. */
 export const MIN_SCENE_HEIGHT = 560;
+/** The rest of the first screen shows the sentence that says what this is. Opening.vue has the same share in its styles. */
+export const SCENE_SHARE = 0.8;
 
 export function sceneHeight(windowHeight: number): number {
-  return Math.max(MIN_SCENE_HEIGHT, windowHeight);
+  return Math.max(MIN_SCENE_HEIGHT, windowHeight * SCENE_SHARE);
 }
 
 /** Pixels to move a layer down. `still` is for reduced motion. */

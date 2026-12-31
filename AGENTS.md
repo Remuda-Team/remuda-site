@@ -13,7 +13,9 @@ The public site for Remuda, an unofficial multiplayer mod for Red Dead Redemptio
 - Never add Rockstar material. Do not name, quote or imitate other multiplayer platforms.
 - Important: run the `humanizer` skill (github.com/blader/humanizer) on any text the public will read, before showing or saving it.
 - Never claim something works before it does. New planned features need the owner's yes.
-- Red is only for the Discord button. No icons, cards or slogans.
+- Red is only for the Discord button. No cards or slogans.
+- Icons are our own drawings, kept in `data/icons.ts`. Never copy or trace the game's. Use them in bone or ink only.
+- Lua's logo is the one exception. Its terms forbid changing it, so no wear on it, and the footer credits it.
 - Treat server-list data as hostile. Check it in `lib/servers.ts` and show it only as text.
 - No cookies, trackers or requests to other companies' servers.
 - Ask before adding a dependency.

@@ -2,7 +2,6 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import { layerOffset, MIN_SCENE_HEIGHT, type Layer } from '../../../lib/scene.ts';
 import { onScrollFrame } from '../scroll.ts';
-import Dust from './Dust.vue';
 
 const back: Layer[] = ['sky'];
 const front: Layer[] = ['far', 'mid', 'near'];
@@ -66,7 +65,6 @@ const sizes = (name: string) => [1440, 2000, 2688].map(width => `/art/${name}-${
       <source media="(max-width: 800px)" :srcset="`/art/${name}-phone.webp`">
       <img class="layer" :data-layer="name" :src="`/art/${name}-2000.webp`" :srcset="sizes(name)" sizes="max(100vw, 178vh)" alt="" decoding="async">
     </picture>
-    <Dust />
     <div class="mist" />
   </div></header>
 </template>
@@ -74,13 +72,13 @@ const sizes = (name: string) => [1440, 2000, 2688].map(width => `/art/${name}-${
 <style scoped>
 .scene {
   /* The pictures cover the scene, so this is how tall they are drawn. */
-  --tall: max(100svh, 560px);
+  --tall: max(80svh, 560px);
   --picture: max(var(--tall), 56.25vw);
   /* The land sits this much lower than the picture's middle, to give the logo its sky. */
   --drop: calc(var(--tall) * .13);
   /* Just above the peaks behind the logo, measured from the top. */
   --peaks: calc(var(--tall) / 2 + var(--drop) - var(--picture) * .1);
-  position: relative; height: 100svh;
+  position: relative; height: 80svh;
 }
 .frame { position: absolute; inset: 0; overflow: hidden; }
 /* At the clipped edge, rounding can leave a line of landscape showing. This covers it. */
@@ -105,7 +103,7 @@ const sizes = (name: string) => [1440, 2000, 2688].map(width => `/art/${name}-${
   [data-layer='far'] { --from: 48%; }
   [data-layer='mid'] { --from: 68%; }
   [data-layer='near'] { --from: 100%; }
-  [data-layer='logo'] { --from: calc(var(--tall) * .75); animation-duration: 2s; animation-delay: .55s; }
+  [data-layer='logo'] { --from: calc(var(--tall) * .75); animation-duration: 1.7s; animation-delay: .1s; }
 }
 @keyframes arrive { from { translate: 0 var(--from); } }
 </style>

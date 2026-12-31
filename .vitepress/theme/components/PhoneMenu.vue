@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
+import { links } from '../../../data/links.ts';
 import { menu } from '../menu.ts';
 
 const dialog = ref<HTMLDialogElement>();
@@ -23,6 +24,7 @@ onUnmounted(() => wide?.removeEventListener('change', closeWhenWide));
     <dialog ref="dialog" class="panel" aria-label="Menu">
       <button type="button" class="close" @click="close">Close</button>
       <a v-for="item in menu" :key="item.link" :href="item.link" @click="close">{{ item.text }}</a>
+      <a class="discord-button" :href="links.discord">Discord</a>
     </dialog>
   </div>
 </template>
@@ -36,7 +38,10 @@ button { height: 44px; padding: 0 14px; font-size: 17px; font-weight: 500; color
   position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0;
   padding: 88px var(--pad) 32px; overflow-y: auto; background: var(--ink); color: var(--bone);
 }
-.panel a { display: block; padding: 6px 0; font: 700 clamp(48px, 15vw, 84px)/1 var(--display); }
+.panel { flex-direction: column; }
+.panel[open] { display: flex; }
+.panel a:not(.discord-button) { padding: 8px 0; font: 700 clamp(40px, 12vw, 64px)/1 var(--display); }
+.panel .discord-button { justify-content: center; margin-top: auto; height: 56px; border-radius: 28px; font-size: 19px; }
 .close { position: absolute; top: 14px; right: 14px; }
 @media (max-width: 800px) { .phone { display: block; } }
 </style>

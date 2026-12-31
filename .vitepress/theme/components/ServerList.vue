@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
-import { listFailed, noServers } from '../../../data/site.ts';
+import { listFailed } from '../../../data/site.ts';
 import { ageText, choices, filterServers, sortServers, totals, totalsText, type Filters, type Server } from '../../../lib/servers.ts';
 import { useServerList } from '../server-list.ts';
-import Horizon from './Horizon.vue';
+import NoServers from './NoServers.vue';
 
 const { open, sampleLabel, state, now } = useServerList();
 const filters = reactive<Filters>({ query: '', mode: '', language: '', hideEmpty: false });
@@ -48,12 +48,10 @@ const copyNews = computed(() => {
 </script>
 
 <template>
-  <section class="section list">
-    <template v-if="!open">
-      <h1 class="big">{{ noServers.title }}</h1>
-      <p class="quiet closed">{{ noServers.text }}</p>
-    </template>
-    <template v-else>
+  <NoServers
+    v-if="!open" class="closed" heading="h1" :view="{ ridge: 'far', x: 0.62, y: 0.395, zoom: 1.5 }"
+    :next="{ text: 'Roadmap', link: '/#roadmap' }" />
+  <section v-else class="section list">
       <p v-if="sampleLabel">{{ sampleLabel }}</p>
       <h1 class="big">{{ state.updatedAt === null ? 'Servers' : totalsText(totals(state.servers)) }}</h1>
       <p v-if="state.status === 'loading'" class="quiet">Loading servers…</p>
@@ -92,15 +90,14 @@ const copyNews = computed(() => {
             </span>
           </li>
         </ul>
-        <p v-else class="quiet">{{ state.servers.length ? 'No servers match.' : 'No servers are online right now.' }}</p>
+        <p v-else class="quiet" role="status">{{ state.servers.length ? 'No servers match.' : 'No servers are online right now.' }}</p>
         <p class="hidden" role="status">{{ copyNews }}</p>
       </template>
-    </template>
   </section>
-  <Horizon v-if="!open" />
 </template>
 
 <style scoped>
+.closed { padding-top: 40px; }
 .list { padding-top: 160px; }
 .quiet { margin-top: 20px; max-width: 48ch; color: var(--dust); }
 .filters { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: end; margin: 40px 0 28px; }
@@ -122,7 +119,7 @@ li > span { overflow-wrap: anywhere; }
 .players, .address { font-variant-numeric: tabular-nums; }
 .players { color: var(--bone); }
 .join { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-button { flex: none; width: 128px; height: 44px; border: 1px solid #77756e; border-radius: 22px; font-weight: 500; color: var(--bone); transition: scale .15s ease-out; }
+button { flex: none; width: 128px; height: 44px; border: 1px solid #77756e; border-radius: 22px; font-size: 16px; font-weight: 500; color: var(--bone); transition: scale .15s ease-out; }
 @media (hover: hover) { button:hover { border-color: var(--bone); } }
 button:active { scale: .96; background: rgba(235, 231, 221, .12); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

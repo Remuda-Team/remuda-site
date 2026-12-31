@@ -1,17 +1,21 @@
 import type { Status } from './roadmap.ts';
 
+/** `icon` is a name from icons.ts, for the systems that show them. */
+export interface Feature { name: string; text: string; status: Status; icon?: string }
+
 // New entries need the owner's yes: this list is a public promise. Text may contain `code` marks.
-export const systems: { name: string; features: { name: string; text: string; status: Status }[] }[] = [
+export const systems: { name: string; features: Feature[] }[] = [
   {
     name: 'In the game',
     features: [
-      { name: 'Other players', text: 'See other players walk, run and ride around you.', status: 'Under way' },
-      { name: 'Combat', text: 'Shoot, take damage, die and respawn. The server checks the hits.', status: 'Planned' },
-      { name: 'Lasso', text: 'Lasso other players.', status: 'Planned' },
-      { name: 'Time and weather', text: 'Set by the server, so everyone sees the same storm.', status: 'Planned' },
-      { name: 'Text chat', text: "Built in, so servers don't have to add their own.", status: 'Planned' },
-      { name: 'Voice chat', text: 'Talk to the players near you.', status: 'Planned' },
-      { name: 'Townsfolk', text: 'Turned off at first, because syncing them is a big job of its own.', status: 'Planned' },
+      { name: 'Other players', text: 'See other players walk, run and ride around you.', status: 'Under way', icon: 'riders' },
+      { name: 'Original game modes', text: "Play the game's own multiplayer modes, including free roam.", status: 'Under way', icon: 'flag' },
+      { name: 'Combat', text: 'Shoot, take damage, die and respawn. The server checks the hits.', status: 'Planned', icon: 'revolver' },
+      { name: 'Lasso', text: 'Lasso other players.', status: 'Planned', icon: 'lasso' },
+      { name: 'Time and weather', text: 'Set by the server, so everyone sees the same storm.', status: 'Planned', icon: 'storm' },
+      { name: 'Text chat', text: "Built in, so servers don't have to add their own.", status: 'Planned', icon: 'talk' },
+      { name: 'Voice chat', text: 'Talk to the players near you.', status: 'Planned', icon: 'trumpet' },
+      { name: 'Townsfolk', text: 'Everyone sees the same people in town.', status: 'Under way', icon: 'folk' },
     ],
   },
   {
@@ -27,13 +31,13 @@ export const systems: { name: string; features: { name: string; text: string; st
   {
     name: 'Scripting',
     features: [
-      { name: 'Lua resources', text: 'Write game modes and features in Lua and load them on your server.', status: 'Planned' },
-      { name: 'Events', text: 'Send messages between scripts on the server and in the game.', status: 'Planned' },
-      { name: 'Freeroam sample', text: 'A small working game mode you can copy and build on.', status: 'Planned' },
-      { name: 'Menus and HUDs', text: 'Draw your own menus and HUDs from scripts.', status: 'Planned' },
-      { name: 'Custom models and maps', text: 'We want servers to be able to add their own, but we still have to work out how to load them.', status: 'Planned' },
-      { name: 'Packaging', text: 'Bundle a resource with `remuda pack` so you can share it.', status: 'Planned' },
-      { name: 'SDK', text: 'A public API for building resources and tools.', status: 'Planned' },
+      { name: 'Lua resources', text: 'Write game modes and features in Lua and load them on your server.', status: 'Planned', icon: 'lua' },
+      { name: 'Events', text: 'Send messages between scripts on the server and in the game.', status: 'Planned', icon: 'bell' },
+      { name: 'Freeroam sample', text: 'A small working game mode you can copy and build on.', status: 'Planned', icon: 'compass' },
+      { name: 'Menus and HUDs', text: 'Build your own menus and HUDs as web pages.', status: 'Planned', icon: 'cards' },
+      { name: 'Custom models and maps', text: 'We want servers to be able to add their own, but we still have to work out how to load them.', status: 'Planned', icon: 'map' },
+      { name: 'Packaging', text: 'Bundle a resource with `remuda pack` so you can share it.', status: 'Planned', icon: 'crate' },
+      { name: 'SDK', text: 'A public API for building resources and tools.', status: 'Planned', icon: 'anvil' },
     ],
   },
   {

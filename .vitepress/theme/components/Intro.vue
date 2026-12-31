@@ -55,11 +55,11 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.reason { margin: 0 var(--pad); padding: 16vh 0 18vh; }
+.reason { margin: 0 var(--pad); padding: clamp(16px, 4svh, 44px) 0 15vh; }
 .says {
-  max-width: 17em; text-wrap: balance;
-  font: 700 clamp(42px, 6.6vw, 116px)/.96 var(--display); letter-spacing: -.015em;
+  max-width: 24em; text-wrap: balance;
+  font: 700 clamp(30px, 3.4vw, 54px)/1.06 var(--display); letter-spacing: -.015em;
 }
-span { color: color-mix(in srgb, var(--bone) var(--lit, 100%), #6f6a62); }
-.more { max-width: 56ch; margin-top: clamp(28px, 3.4vw, 52px); font-size: clamp(19px, 1.5vw, 24px); color: #bab7ae; text-wrap: pretty; }
+span { color: color-mix(in srgb, var(--bone) var(--lit, 100%), #969188); }
+.more { max-width: 56ch; margin-top: clamp(28px, 3.4vw, 52px); font-size: clamp(18px, 1.3vw, 20px); color: #bab7ae; text-wrap: pretty; }
 </style>
