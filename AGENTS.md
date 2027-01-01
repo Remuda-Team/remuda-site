@@ -1,6 +1,6 @@
 # Remuda website
 
-The public site for Remuda, an unofficial multiplayer mod for Red Dead Redemption 1 on PC. The mod is in a separate repository.
+The public site for Remuda, an unofficial multiplayer mod for Red Dead Redemption 1 on PC. The mod is in [remuda-client](https://github.com/Remuda-Team/remuda-client).
 
     npm install
     npm run dev
@@ -21,4 +21,4 @@ The public site for Remuda, an unofficial multiplayer mod for Red Dead Redemptio
 - Treat server-list data as hostile. Check it in `lib/servers.ts` and show it only as text.
 - No cookies, trackers or requests to other companies' servers.
 - Ask before adding a dependency.
-- `content/PHILOSOPHY.md` is a copy. Change it in the main repository first.
+- `content/PHILOSOPHY.md` is the full text of the principles. Keep the titles in `data/principles.ts` the same. A test compares them.

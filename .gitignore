@@ -2,6 +2,7 @@ node_modules/
 .vitepress/dist/
 .vitepress/cache/
 .superpowers/
+.impeccable/
 __pycache__/
 .claude/settings.local.json
 .wrangler/
