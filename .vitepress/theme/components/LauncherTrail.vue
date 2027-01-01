@@ -19,7 +19,7 @@ const signs = [...props.system.features].sort((a, b) => order.indexOf(a.name) - 
       <dl>
         <div v-for="sign in signs" :key="sign.name">
           <dt>{{ sign.name }}</dt>
-          <dd><MarkedText :text="sign.text" /></dd>
+          <dd><MarkedText :text="sign.text" />{{ ' ' }}<span v-if="sign.status !== 'Planned'" class="status-tag">{{ sign.status }}</span></dd>
         </div>
       </dl>
     </div>

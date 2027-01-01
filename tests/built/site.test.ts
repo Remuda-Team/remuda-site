@@ -13,7 +13,7 @@ const containing = (text: string) => files.filter(file => file.text.includes(tex
 const escaped = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&#39;');
 
 test('has every page', () => {
-  for (const path of ['index', 'servers', '404', 'docs/index', 'docs/build', 'docs/how-it-fits', 'docs/movement', 'docs/planned', 'docs/philosophy']) {
+  for (const path of ['index', 'servers', '404', 'docs/index', 'docs/build', 'docs/how-it-fits', 'docs/network', 'docs/planned', 'docs/philosophy']) {
     assert.ok(page(`${path}.html`), path);
   }
 });

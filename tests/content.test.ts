@@ -8,14 +8,13 @@ import { stages } from '../data/roadmap.ts';
 
 test('has the 25 planned features in four systems', () => {
   assert.deepEqual(systems.map(s => [s.name, s.features.length]),
-    [['In the game', 8], ['Servers', 5], ['Scripting', 7], ['Launcher', 5]]);
+    [['In the game', 8], ['Servers', 5], ['Scripting', 7], ['Remuda Client', 5]]);
 });
 
-test('only the approved five features are under way and none are done', () => {
+test('only three features are under way and none are done', () => {
   const all = systems.flatMap(s => s.features);
   assert.deepEqual(all.filter(f => f.status !== 'Planned').map(f => [f.name, f.status]),
-    [['Other players', 'Under way'], ['Original game modes', 'Under way'], ['Townsfolk', 'Under way'],
-      ['Movement checks', 'Under way'], ['Nearby updates', 'Under way']]);
+    [['Other players', 'Under way'], ['Remuda Server', 'Under way'], ['Version check', 'Under way']]);
 });
 
 test('a finished stage links to its result', () => {

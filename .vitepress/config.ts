@@ -9,7 +9,7 @@ import { menu } from './theme/menu.ts';
 // Link previews need a full address.
 const address = 'https://remuda.mp';
 const title = 'Remuda: multiplayer for Red Dead Redemption on PC';
-const description = "Remuda is an unofficial multiplayer mod for the 2024 PC release of Red Dead Redemption. You'll be able to host your own server or join someone else's. It's still in development, so there's nothing to download yet.";
+const description = "Remuda is an unofficial multiplayer mod for the 2024 PC release of Red Dead Redemption. It is in early development. Nobody can join a server yet, and there is nothing to download.";
 
 export default defineConfig({
   lang: 'en',
@@ -55,7 +55,7 @@ export default defineConfig({
       { text: 'What Remuda is', link: '/docs/' },
       { text: 'Build from source', link: '/docs/build' },
       { text: 'How it fits together', link: '/docs/how-it-fits' },
-      { text: 'Movement and messages', link: '/docs/movement' },
+      { text: 'Network messages', link: '/docs/network' },
       { text: 'Planned features', link: '/docs/planned' },
       { text: 'Philosophy', link: '/docs/philosophy' },
     ],

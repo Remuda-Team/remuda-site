@@ -1,5 +1,5 @@
 ---
-description: "Remuda servers will be listed here once the mod is ready to play."
+description: "You will find Remuda servers here when the mod is ready to play."
 layout: landing
 search: false
 title: Servers

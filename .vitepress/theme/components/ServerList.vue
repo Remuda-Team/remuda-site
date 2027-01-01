@@ -43,7 +43,7 @@ function copyLabel(server: Server) {
 const copyNews = computed(() => {
   if (!lastCopy.value) return '';
   const { name, done } = lastCopy.value;
-  return done ? `Copied the address of ${name}` : `Couldn't copy. The address of ${name} is selected.`;
+  return done ? `Copied the address of ${name}` : `Could not copy. The address of ${name} is selected.`;
 });
 </script>
 

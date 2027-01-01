@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { systems } from '../../../data/features.ts';
+import { systems, underWay } from '../../../data/features.ts';
 import Icon from './Icon.vue';
 import LauncherTrail from './LauncherTrail.vue';
 import MarkedText from './MarkedText.vue';
@@ -21,7 +21,7 @@ const view: View = { ridge: 'mid', back: 'far', x: 0.585, y: 0.595, zoom: 1.3 };
     </filter></svg>
     <div class="head">
       <h2 class="label">Planned features</h2>
-      <p class="note">None of these features are finished. We're working on the five marked Under way.</p>
+      <p class="note">None of these features are finished. We are working on the {{ underWay.length }} marked Under way.</p>
     </div>
 
     <Vista :view="view"><h3 class="system name">{{ game.name }}</h3></Vista>

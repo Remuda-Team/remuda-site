@@ -1,25 +1,44 @@
 ---
-description: "What works today and what you'll need. There's no download yet."
+description: "What Remuda is, what works today, and what you need. There is no download yet."
 ---
+
+<script setup>
+import { links } from '../data/links.ts'
+</script>
 
 # What Remuda is
 
-Remuda is a work-in-progress multiplayer framework for the 2024 PC release of Red Dead Redemption, which shipped without multiplayer. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
+Remuda is an unofficial multiplayer mod for the 2024 PC release of Red Dead Redemption, which shipped without multiplayer. It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
 
-You can't play it yet and there's no download. These pages cover what's in the source code today and what we plan to build on top of it.
+**You cannot play with other people yet, and there is no download.** The code is early test code for developers.
 
-## What you'll need
+Remuda will have two programs:
 
-You'll need a legitimate copy of Red Dead Redemption on Steam. That's the only version we're working on. You'll sign in through Steam as well, and we'll never ask for a Rockstar login.
-
-If a game update breaks Remuda, it won't load until we've fixed it.
+- **Remuda Client:** the app that players open. It connects to a server and starts the game.
+- **Remuda Server:** the program that people host.
 
 ## What works today
 
-- The messages a player and a server send each other.
-- The server's rules for who can join, what movement it accepts and which players it tells.
-- Smoothing, so other players don't jerk around when messages arrive unevenly.
+- A test launcher starts the game through Steam and loads Remuda into it. In our first test, Remuda ran inside the game for an hour without a crash.
+- A test server runs on Windows. It accepts only connections from the same PC.
+- The game hosts a multiplayer session through that server, with one player. In our longest test, the session held for about 20 minutes.
 
-All of that has automated tests, and none of it needs the game to run. The server program, the client and the launcher don't exist yet.
+The [test results](https://github.com/Remuda-Team/remuda-client/tree/main/docs/results) on GitHub show what we did, what failed and what we did not test.
 
-We also have prototypes that run inside the game. We're using them to find out what the game lets us do, and they won't be part of the finished mod.
+## What does not work yet
+
+- Nobody can join your session. We need a second PC to test that.
+- The Remuda Client app does not exist. The test launcher is a command-line program.
+- You cannot run Lua scripts.
+
+Now we are working on direct join. It will take you from Remuda into the world, without the game's menus. The <a href="/#roadmap">roadmap</a> shows what comes after that.
+
+## What you need
+
+- A legitimate copy of Red Dead Redemption on Steam. We tested only version 1.0.42.49788435. Remuda does not load into any other version.
+- Windows, because the game and the test server run only there.
+- No other mods in the game folder. The test launcher stops if it finds `dinput8.dll` or an `.asi` file.
+
+Remuda changes nothing in the game folder. It never asks for a Rockstar login.
+
+To try the code, read [Build from source](./build). To follow the work, join us on <a :href="links.discord">Discord</a>.

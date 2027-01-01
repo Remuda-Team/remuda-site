@@ -12,7 +12,7 @@ import { menu } from '../menu.ts';
       <a :href="links.github">GitHub</a>
       <a :href="links.x">X</a>
       <a :href="links.bluesky">Bluesky</a>
-      <a :href="links.licence">GPL-3.0 licence</a>
+      <a :href="links.licence">GPL-3.0 license</a>
     </nav>
     <section class="legal">
       <h2>Legal</h2>

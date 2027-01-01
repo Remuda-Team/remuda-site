@@ -1,32 +1,61 @@
 ---
-description: "How to build Remuda's network code, server rules and tests on Windows. You don't need the game."
+description: "How to build Remuda on Windows, run its tests and host a test session on one PC."
 ---
-
-<script setup>
-import { links } from '../data/links.ts'
-</script>
 
 # Build from source
 
-You can't play anything yet, but you can build the shared network code, the server's rules and their tests. You don't need the game for any of it.
+You can build the test launcher, the test server and the part of Remuda that runs inside the game. You do not need the game to build them or to run the tests.
 
-You'll need Windows, Visual Studio 2022 with its C++ tools, and CMake 3.25 or newer. Get the source from <a :href="links.github">GitHub</a>, open a terminal in its folder and run these:
+## Before you start
 
-```sh
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
+Install these programs:
+
+- Visual Studio 2022 with the C++ tools
+- CMake 3.28 or newer
+- Ninja
+- Git
+
+The first build downloads two libraries from GitHub: MinHook and doctest.
+
+## Build and test
+
+1. Get the source:
+
+   ```powershell
+   git clone https://github.com/Remuda-Team/remuda-client.git
+   cd remuda-client
+   ```
+
+2. Build the debug version:
+
+   ```powershell
+   .\tools\dev.cmd cmake --preset debug
+   .\tools\dev.cmd cmake --build --preset debug
+   ```
+
+3. Run the tests:
+
+   ```powershell
+   .\tools\dev.cmd ctest --preset debug
+   ```
+
+If a test fails, the last command shows its output.
+
+## Use it with the game
+
+Build the release version. The debug version is only for the tests.
+
+```powershell
+.\tools\dev.cmd cmake --preset release
+.\tools\dev.cmd cmake --build --preset release
 ```
 
-The last command runs the tests and prints what went wrong if one fails.
+The programs are in `build\release\bin`:
 
-The server has to work on Linux too, but we haven't written the steps for that yet.
-
-## What you get
-
-| Built | What it is |
+| File | What it is |
 |---|---|
-| `remuda-net` | A library with the messages and the smoothing for other players |
-| `messages_test`, `playback_test` | Tests for that library |
-| `movement_check_test`, `room_test` | Tests for the server's rules |
-| `local_server`, `bot`, `session_test` | A temporary server, a fake player and their test, for trying things out on one PC |
+| `remuda-launch.exe` | The test launcher. It starts the game and loads Remuda into it |
+| `remuda-server.exe` | The test server |
+| `remuda_client.dll` | The game module, the part that runs inside the game |
+
+The [README](https://github.com/Remuda-Team/remuda-client#readme) explains how to host a test session. Read all of it first, because this is early test code and the game can crash.
